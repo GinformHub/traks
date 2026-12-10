@@ -112,7 +112,7 @@ export function TimezoneSelect({
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
-        className="flex h-11 w-full items-center justify-between gap-2 rounded-2xl border-none bg-white px-4 text-[14px] text-[#3D3B4F] shadow-[inset_0_0_0_1px_var(--input)] transition-shadow hover:shadow-[inset_0_0_0_1px_#C7C6D2] focus:shadow-[inset_0_0_0_1.5px_var(--ring)] focus:outline-none cursor-pointer"
+        className="flex h-11 w-full items-center justify-between gap-2 rounded-2xl border-none bg-white px-4 text-[14px] text-[#021D42] shadow-[inset_0_0_0_1px_var(--input)] transition-shadow hover:shadow-[inset_0_0_0_1px_#C7C6D2] focus:shadow-[inset_0_0_0_1.5px_var(--ring)] focus:outline-none cursor-pointer"
         aria-haspopup="listbox"
         aria-expanded={open}
       >
@@ -152,7 +152,7 @@ export function TimezoneSelect({
                 if (e.key === 'Enter' && filtered.length > 0) select(filtered[0].tz);
               }}
               placeholder="Search timezones…"
-              className="w-full bg-transparent text-[13px] text-[#3D3B4F] placeholder:text-[#B5B0AA] focus:outline-none"
+              className="w-full bg-transparent text-[13px] text-[#021D42] placeholder:text-[#B5B0AA] focus:outline-none"
             />
           </div>
           <ul ref={listRef} role="listbox" className="max-h-64 overflow-y-auto py-1">
@@ -167,8 +167,8 @@ export function TimezoneSelect({
                     className={cn(
                       'flex w-full items-center justify-between gap-3 px-3.5 py-2 text-left text-[13px] transition-colors cursor-pointer',
                       z.tz === value
-                        ? 'bg-muted text-[#3D3B4F] font-medium'
-                        : 'text-[#3D3B4F] hover:bg-muted/70'
+                        ? 'bg-muted text-[#021D42] font-medium'
+                        : 'text-[#021D42] hover:bg-muted/70'
                     )}
                   >
                     <span className="flex items-center gap-2 truncate">

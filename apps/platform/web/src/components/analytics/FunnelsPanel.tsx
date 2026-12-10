@@ -73,7 +73,7 @@ function StepHeading({
       <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#F2F1ED] font-mono text-[10px] font-semibold text-[#6E6C7C]">
         {index + 1}
       </span>
-      <span className="min-w-0 truncate text-[12.5px] text-[#3D3B4F]">{label}</span>
+      <span className="min-w-0 truncate text-[12.5px] text-[#021D42]">{label}</span>
       <TypeChip type={step.type} className="shrink-0" />
       {children}
     </div>
@@ -152,13 +152,13 @@ export function FunnelsPanel({
     <div className={cn('rounded-[20px] bg-white p-5 shadow-float sm:p-6', className)}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <h3 className="mr-1 text-[15px] font-bold tracking-[-0.01em] text-[#3D3B4F]">Funnels</h3>
+          <h3 className="mr-1 text-[15px] font-bold tracking-[-0.01em] text-[#021D42]">Funnels</h3>
           {/* Switcher and the funnel's own menu sit together: the menu acts
             on whichever funnel the switcher shows. */}
           <div className="flex min-w-0 items-center gap-0.5">
             {hasFunnels && funnels.length > 1 ? (
               <DropdownMenu>
-                <DropdownMenuTrigger className="flex max-w-[16rem] items-center gap-1.5 rounded-full border border-[#E6E4DE] py-1 pl-3 pr-2 text-[12.5px] font-semibold text-[#3D3B4F] hover:bg-[#F2F1ED] transition-colors cursor-pointer">
+                <DropdownMenuTrigger className="flex max-w-[16rem] items-center gap-1.5 rounded-full border border-[#E6E4DE] py-1 pl-3 pr-2 text-[12.5px] font-semibold text-[#021D42] hover:bg-[#F2F1ED] transition-colors cursor-pointer">
                   <span className="truncate">{selected?.name ?? 'Select funnel'}</span>
                   <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#9B9590]" />
                 </DropdownMenuTrigger>
@@ -184,7 +184,7 @@ export function FunnelsPanel({
                           <span
                             className={cn(
                               'block truncate text-[12.5px]',
-                              on ? 'font-semibold text-[#3D3B4F]' : 'font-medium text-[#3D3B4F]'
+                              on ? 'font-semibold text-[#021D42]' : 'font-medium text-[#021D42]'
                             )}
                           >
                             {f.name}
@@ -196,7 +196,7 @@ export function FunnelsPanel({
                         </span>
                         <Check
                           className={cn(
-                            'mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3D3B4F]',
+                            'mt-0.5 h-3.5 w-3.5 shrink-0 text-[#021D42]',
                             !on && 'invisible'
                           )}
                         />
@@ -216,7 +216,7 @@ export function FunnelsPanel({
               <DropdownMenu>
                 <DropdownMenuTrigger
                   aria-label={`${selected.name} options`}
-                  className="flex h-7 w-7 items-center justify-center rounded-full text-[#9B9590] hover:bg-[#F2F1ED] hover:text-[#3D3B4F] transition-colors cursor-pointer"
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-[#9B9590] hover:bg-[#F2F1ED] hover:text-[#021D42] transition-colors cursor-pointer"
                 >
                   <MoreHorizontal className="h-4 w-4" />
                 </DropdownMenuTrigger>
@@ -228,7 +228,7 @@ export function FunnelsPanel({
                 >
                   <DropdownMenuItem
                     onClick={() => onEdit(selected)}
-                    className="rounded-[10px] text-[12.5px] text-[#3D3B4F] hover:bg-[#F2F1ED] focus:bg-[#F2F1ED]"
+                    className="rounded-[10px] text-[12.5px] text-[#021D42] hover:bg-[#F2F1ED] focus:bg-[#F2F1ED]"
                   >
                     <Pencil className="h-3.5 w-3.5 shrink-0 text-[#6E6C7C]" />
                     <span className="truncate">Edit &ldquo;{selected.name}&rdquo;</span>
@@ -236,7 +236,7 @@ export function FunnelsPanel({
                   {onDuplicate && (
                     <DropdownMenuItem
                       onClick={() => onDuplicate(selected)}
-                      className="rounded-[10px] text-[12.5px] text-[#3D3B4F] hover:bg-[#F2F1ED] focus:bg-[#F2F1ED]"
+                      className="rounded-[10px] text-[12.5px] text-[#021D42] hover:bg-[#F2F1ED] focus:bg-[#F2F1ED]"
                     >
                       <Copy className="h-3.5 w-3.5 text-[#6E6C7C]" />
                       Duplicate
@@ -267,7 +267,7 @@ export function FunnelsPanel({
           {onManage && hasFunnels && (
             <button
               onClick={onManage}
-              className="rounded-full border border-[#E6E4DE] px-3.5 py-1.5 text-[12px] font-semibold text-[#6E6C7C] hover:bg-[#F2F1ED] hover:text-[#3D3B4F] transition-colors cursor-pointer"
+              className="rounded-full border border-[#E6E4DE] px-3.5 py-1.5 text-[12px] font-semibold text-[#6E6C7C] hover:bg-[#F2F1ED] hover:text-[#021D42] transition-colors cursor-pointer"
             >
               All funnels
             </button>
@@ -275,7 +275,7 @@ export function FunnelsPanel({
           {onAdd && (
             <button
               onClick={onAdd}
-              className="flex items-center gap-1.5 rounded-full bg-[#3D3B4F] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[#2C2B3B] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 rounded-full bg-[#021D42] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[#2C2B3B] transition-colors cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               Add funnel
@@ -350,7 +350,7 @@ export function FunnelsPanel({
               return (
                 <li key={`${step.type}-${step.target}-${i}`} className="min-w-0">
                   <StepHeading step={step} index={i} className="min-w-0">
-                    <span className="ml-auto shrink-0 pl-2 text-[15px] font-bold tabular-nums text-[#3D3B4F]">
+                    <span className="ml-auto shrink-0 pl-2 text-[15px] font-bold tabular-nums text-[#021D42]">
                       {formatNumber(step.sessions)}
                     </span>
                   </StepHeading>
@@ -364,7 +364,7 @@ export function FunnelsPanel({
                     )}
                     <div
                       aria-hidden
-                      className="absolute inset-y-0 left-0 rounded-full bg-[#3D3B4F]"
+                      className="absolute inset-y-0 left-0 rounded-full bg-[#021D42]"
                       style={{
                         width: `${heightOf(i)}%`,
                         minWidth: step.sessions > 0 && hasEntries ? 4 : 0,
@@ -399,7 +399,7 @@ export function FunnelsPanel({
                     )}
                     <div
                       aria-hidden
-                      className="absolute inset-x-0 bottom-0 rounded-t-lg bg-[#3D3B4F]"
+                      className="absolute inset-x-0 bottom-0 rounded-t-lg bg-[#021D42]"
                       style={{
                         height: `${height}%`,
                         minHeight: step.sessions > 0 && hasEntries ? 2 : 0,
@@ -407,7 +407,7 @@ export function FunnelsPanel({
                     />
                   </div>
                   <StepHeading step={step} index={i} className="mt-2.5 min-w-0" />
-                  <p className="mt-1 text-[20px] font-bold leading-tight tracking-[-0.02em] tabular-nums text-[#3D3B4F]">
+                  <p className="mt-1 text-[20px] font-bold leading-tight tracking-[-0.02em] tabular-nums text-[#021D42]">
                     {formatNumber(step.sessions)}
                   </p>
                   <StepRate step={step} prev={prev} />

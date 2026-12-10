@@ -26,7 +26,7 @@ import { TypeChip } from './TypeChip';
 const SEARCH_THRESHOLD = 8;
 
 const MENU_ITEM =
-  'rounded-[10px] text-[12.5px] text-[#3D3B4F] hover:bg-[#F2F1ED] focus:bg-[#F2F1ED]';
+  'rounded-[10px] text-[12.5px] text-[#021D42] hover:bg-[#F2F1ED] focus:bg-[#F2F1ED]';
 
 /**
  * Right-side drawer listing every goal on the site as cards: rule, and the
@@ -120,7 +120,7 @@ export function GoalsDrawer({
           </div>
           <button
             onClick={onAdd}
-            className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#3D3B4F] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[#2C2B3B] transition-colors cursor-pointer"
+            className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#021D42] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[#2C2B3B] transition-colors cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             Add goal
@@ -136,7 +136,7 @@ export function GoalsDrawer({
               value={query}
               onChange={e => setQuery(e.target.value)}
               placeholder="Search goals"
-              className="h-full min-w-0 flex-1 bg-transparent text-[12.5px] text-[#3D3B4F] outline-none placeholder:text-[#B5B0AA]"
+              className="h-full min-w-0 flex-1 bg-transparent text-[12.5px] text-[#021D42] outline-none placeholder:text-[#B5B0AA]"
             />
           </div>
         )}
@@ -192,7 +192,7 @@ export function GoalsDrawer({
                     className="min-w-0 flex-1 cursor-pointer text-left"
                     title="Edit goal"
                   >
-                    <span className="block truncate text-[13.5px] font-semibold text-[#3D3B4F]">
+                    <span className="block truncate text-[13.5px] font-semibold text-[#021D42]">
                       {goal.name}
                     </span>
                     <span className="mt-1 flex min-w-0 items-center gap-1.5">
@@ -210,7 +210,7 @@ export function GoalsDrawer({
                         <p
                           className={cn(
                             'text-[15px] font-bold leading-tight tabular-nums',
-                            stat ? 'text-[#3D3B4F]' : 'text-[#B5B0AA]'
+                            stat ? 'text-[#021D42]' : 'text-[#B5B0AA]'
                           )}
                         >
                           {stat ? `${stat.conversionRate}%` : '-'}
@@ -224,7 +224,7 @@ export function GoalsDrawer({
                       <DropdownMenu>
                         <DropdownMenuTrigger
                           aria-label={`${goal.name} options`}
-                          className="-mr-1 -mt-0.5 flex h-7 w-7 items-center justify-center rounded-full text-[#9B9590] hover:bg-[#E6E4DE] hover:text-[#3D3B4F] transition-colors cursor-pointer"
+                          className="-mr-1 -mt-0.5 flex h-7 w-7 items-center justify-center rounded-full text-[#9B9590] hover:bg-[#E6E4DE] hover:text-[#021D42] transition-colors cursor-pointer"
                         >
                           <MoreHorizontal className="h-4 w-4" />
                         </DropdownMenuTrigger>
@@ -292,7 +292,7 @@ export function GoalsDrawer({
         <span className="text-[11.5px] text-[#B5B0AA]">Conversions · {periodLabel}</span>
         <button
           onClick={() => onOpenChange(false)}
-          className="rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold text-[#6E6C7C] hover:bg-muted hover:text-[#3D3B4F] transition-colors cursor-pointer"
+          className="rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold text-[#6E6C7C] hover:bg-muted hover:text-[#021D42] transition-colors cursor-pointer"
         >
           Done
         </button>

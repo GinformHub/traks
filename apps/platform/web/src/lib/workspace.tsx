@@ -26,7 +26,7 @@ interface WorkspaceContextValue {
 
 const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
 
-const STORAGE_KEY = 'traks-workspace';
+const STORAGE_KEY = 'ginform-analytics-workspace';
 
 export function WorkspaceProvider({ children }: { children: ReactNode }): ReactElement {
   const { data, isLoading } = useQuery({

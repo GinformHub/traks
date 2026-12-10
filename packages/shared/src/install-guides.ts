@@ -1,18 +1,18 @@
 /**
  * Install guides: one content source, two renderers.
  *
- * traks.dev renders these publicly with a placeholder snippet; the dashboard
- * renders the same guides with the site's REAL snippet substituted, so every
+ * The dashboard renders these with a placeholder snippet, or with the site's
+ * real snippet substituted, so every
  * code sample is copy-paste-ready. Code samples embed SNIPPET_TOKEN wherever
  * the tracker tag belongs - replace it via guideWithSnippet().
  */
 
-export const SNIPPET_TOKEN = '__TRAKS_SNIPPET__';
+export const SNIPPET_TOKEN = '__ANALYTICS_SNIPPET__';
 
-/** The queue stub lets window.traks() be called before t.js executes -
- *  the tracker drains window.traks.q on load. One line, two tags. */
+/** The queue stub lets window.ginformAnalytics() be called before t.js executes -
+ *  the tracker drains window.ginformAnalytics.q on load. One line, two tags. */
 export const TRACKER_STUB =
-  '<script>window.traks=window.traks||function(){(window.traks.q=window.traks.q||[]).push(arguments)}</script>';
+  '<script>window.ginformAnalytics=window.ginformAnalytics||function(){(window.ginformAnalytics.q=window.ginformAnalytics.q||[]).push(arguments)}</script>';
 
 export function trackerSnippet(siteKey: string, collectUrl: string): string {
   return `${TRACKER_STUB}<script defer data-site="${siteKey}" src="${collectUrl}/t.js"></script>`;
@@ -41,7 +41,7 @@ export interface InstallGuide {
 /**
  * Substitute the real (or example) site key + collect URL into a guide's code
  * samples. Three tokens: SNIPPET_TOKEN for the whole HTML tag, and
- * TRAKS_KEY / TRAKS_SRC for samples that embed the values in framework
+ * ANALYTICS_KEY / ANALYTICS_SRC for samples that embed the values in framework
  * config or JSX where a raw <script> tag can't appear.
  */
 export function guideWithSnippet(
@@ -53,8 +53,8 @@ export function guideWithSnippet(
   const sub = (text: string): string =>
     text
       .replaceAll(SNIPPET_TOKEN, snippet)
-      .replaceAll('TRAKS_SRC', `${collectUrl}/t.js`)
-      .replaceAll('TRAKS_KEY', siteKey);
+      .replaceAll('ANALYTICS_SRC', `${collectUrl}/t.js`)
+      .replaceAll('ANALYTICS_KEY', siteKey);
   return {
     ...guide,
     steps: guide.steps.map(s =>
@@ -95,7 +95,7 @@ export const INSTALL_GUIDES: InstallGuide[] = [
         code: {
           lang: 'tsx',
           filename: 'app/layout.tsx',
-          code: `import Script from 'next/script';\n\nconst TRAKS_STUB =\n  'window.traks=window.traks||function(){(window.traks.q=window.traks.q||[]).push(arguments)}';\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang="en">\n      <body>\n        {children}\n        <Script id="traks-stub" strategy="beforeInteractive">{TRAKS_STUB}</Script>\n        <Script defer data-site="TRAKS_KEY" src="TRAKS_SRC" strategy="afterInteractive" />\n      </body>\n    </html>\n  );\n}`,
+          code: `import Script from 'next/script';\n\nconst ANALYTICS_STUB =\n  'window.ginformAnalytics=window.ginformAnalytics||function(){(window.ginformAnalytics.q=window.ginformAnalytics.q||[]).push(arguments)}';\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang="en">\n      <body>\n        {children}\n        <Script id="ginform-analytics-stub" strategy="beforeInteractive">{ANALYTICS_STUB}</Script>\n        <Script defer data-site="ANALYTICS_KEY" src="ANALYTICS_SRC" strategy="afterInteractive" />\n      </body>\n    </html>\n  );\n}`,
         },
       },
       {
@@ -155,7 +155,7 @@ export const INSTALL_GUIDES: InstallGuide[] = [
         code: {
           lang: 'ts',
           filename: 'nuxt.config.ts',
-          code: `export default defineNuxtConfig({\n  app: {\n    head: {\n      script: [\n        {\n          innerHTML:\n            'window.traks=window.traks||function(){(window.traks.q=window.traks.q||[]).push(arguments)}',\n        },\n        {\n          src: 'TRAKS_SRC',\n          defer: true,\n          'data-site': 'TRAKS_KEY',\n        },\n      ],\n    },\n  },\n});`,
+          code: `export default defineNuxtConfig({\n  app: {\n    head: {\n      script: [\n        {\n          innerHTML:\n            'window.ginformAnalytics=window.ginformAnalytics||function(){(window.ginformAnalytics.q=window.ginformAnalytics.q||[]).push(arguments)}',\n        },\n        {\n          src: 'ANALYTICS_SRC',\n          defer: true,\n          'data-site': 'ANALYTICS_KEY',\n        },\n      ],\n    },\n  },\n});`,
         },
       },
       {
@@ -175,7 +175,7 @@ export const INSTALL_GUIDES: InstallGuide[] = [
         code: {
           lang: 'astro',
           filename: 'src/layouts/Layout.astro',
-          code: `<head>\n  ...\n  <script is:inline>window.traks=window.traks||function(){(window.traks.q=window.traks.q||[]).push(arguments)}</script>\n  <script is:inline defer data-site="TRAKS_KEY" src="TRAKS_SRC"></script>\n</head>`,
+          code: `<head>\n  ...\n  <script is:inline>window.ginformAnalytics=window.ginformAnalytics||function(){(window.ginformAnalytics.q=window.ginformAnalytics.q||[]).push(arguments)}</script>\n  <script is:inline defer data-site="ANALYTICS_KEY" src="ANALYTICS_SRC"></script>\n</head>`,
         },
       },
       {

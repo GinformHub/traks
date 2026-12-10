@@ -160,8 +160,8 @@ export function ScopeToggle({
       aria-pressed={value === s}
       className={`rounded-full px-3 py-[5px] text-[12px] transition-colors cursor-pointer ${
         value === s
-          ? 'bg-white font-semibold text-[#3D3B4F] shadow-[inset_0_0_0_1px_#E6E4DE]'
-          : 'text-[#6E6C7C] hover:text-[#3D3B4F]'
+          ? 'bg-white font-semibold text-[#021D42] shadow-[inset_0_0_0_1px_#E6E4DE]'
+          : 'text-[#6E6C7C] hover:text-[#021D42]'
       }`}
     >
       {label}
@@ -181,7 +181,7 @@ export function ScopeToggle({
  */
 export function ScopePill({ scope }: { scope: TokenScope }): ReactElement {
   return scope === 'manage' ? (
-    <span className="inline-flex shrink-0 items-center gap-1 rounded-[6px] bg-[#28E99F]/20 px-1.5 py-0.5 text-[11px] font-medium text-[#3D3B4F]">
+    <span className="inline-flex shrink-0 items-center gap-1 rounded-[6px] bg-[#3F9D4F]/20 px-1.5 py-0.5 text-[11px] font-medium text-[#021D42]">
       <PenLine className="h-3 w-3" strokeWidth={2} aria-hidden />
       Manage
     </span>

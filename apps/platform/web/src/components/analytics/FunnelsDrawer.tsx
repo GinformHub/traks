@@ -29,7 +29,7 @@ function stepLabel(s: FunnelStep): string {
 }
 
 const MENU_ITEM =
-  'rounded-[10px] text-[12.5px] text-[#3D3B4F] hover:bg-[#F2F1ED] focus:bg-[#F2F1ED]';
+  'rounded-[10px] text-[12.5px] text-[#021D42] hover:bg-[#F2F1ED] focus:bg-[#F2F1ED]';
 
 /**
  * Right-side drawer listing every funnel on the site. Adding and editing
@@ -116,7 +116,7 @@ export function FunnelsDrawer({
           </div>
           <button
             onClick={onAdd}
-            className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#3D3B4F] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[#2C2B3B] transition-colors cursor-pointer"
+            className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#021D42] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[#2C2B3B] transition-colors cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             Add funnel
@@ -132,7 +132,7 @@ export function FunnelsDrawer({
               value={query}
               onChange={e => setQuery(e.target.value)}
               placeholder="Search funnels"
-              className="h-full min-w-0 flex-1 bg-transparent text-[12.5px] text-[#3D3B4F] outline-none placeholder:text-[#B5B0AA]"
+              className="h-full min-w-0 flex-1 bg-transparent text-[12.5px] text-[#021D42] outline-none placeholder:text-[#B5B0AA]"
             />
           </div>
         )}
@@ -185,7 +185,7 @@ export function FunnelsDrawer({
                     title="Edit funnel"
                   >
                     <span className="flex items-center gap-1.5">
-                      <span className="truncate text-[13.5px] font-semibold text-[#3D3B4F]">
+                      <span className="truncate text-[13.5px] font-semibold text-[#021D42]">
                         {funnel.name}
                       </span>
                       {isSelected && (
@@ -202,7 +202,7 @@ export function FunnelsDrawer({
                     <DropdownMenu>
                       <DropdownMenuTrigger
                         aria-label={`${funnel.name} options`}
-                        className="-mr-1 -mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#9B9590] hover:bg-[#E6E4DE] hover:text-[#3D3B4F] transition-colors cursor-pointer"
+                        className="-mr-1 -mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#9B9590] hover:bg-[#E6E4DE] hover:text-[#021D42] transition-colors cursor-pointer"
                       >
                         <MoreHorizontal className="h-4 w-4" />
                       </DropdownMenuTrigger>
@@ -282,7 +282,7 @@ export function FunnelsDrawer({
                           <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F2F1ED] font-mono text-[9.5px] font-semibold text-[#6E6C7C]">
                             {i + 1}
                           </span>
-                          <span className="truncate text-[11.5px] text-[#3D3B4F]">
+                          <span className="truncate text-[11.5px] text-[#021D42]">
                             {stepLabel(step)}
                           </span>
                           <TypeChip
@@ -305,7 +305,7 @@ export function FunnelsDrawer({
         <span className="text-[11.5px] text-[#B5B0AA]">Click a funnel to edit its steps</span>
         <button
           onClick={() => onOpenChange(false)}
-          className="rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold text-[#6E6C7C] hover:bg-muted hover:text-[#3D3B4F] transition-colors cursor-pointer"
+          className="rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold text-[#6E6C7C] hover:bg-muted hover:text-[#021D42] transition-colors cursor-pointer"
         >
           Done
         </button>

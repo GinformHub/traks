@@ -43,7 +43,7 @@ function InvitePage(): ReactElement {
     setSubmitting(true);
     try {
       const result = await api.acceptInvitation(token);
-      localStorage.setItem('traks-workspace', result.data.workspaceId);
+      localStorage.setItem('ginform-analytics-workspace', result.data.workspaceId);
       navigate({ to: '/portal/sites' });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Something went wrong');
@@ -87,8 +87,8 @@ function InvitePage(): ReactElement {
     <div className="flex min-h-screen items-center justify-center bg-[#F9F8F6] px-4 py-12">
       <div className="w-full max-w-[420px]">
         <div className="mb-8 flex flex-col items-center">
-          <img src="/logo.svg" alt="Traks" className="h-11 w-11" />
-          <span className="mt-3 text-[19px] font-bold tracking-tight text-[#3D3B4F]">Traks</span>
+          <img src="/logo.svg" alt="GINFORM Analytics" className="h-11 w-11" />
+          <span className="mt-3 text-[19px] font-bold tracking-tight text-[#021D42]">GINFORM Analytics</span>
         </div>
 
         <div className="rounded-[20px] border border-[#E9E9EE] bg-white p-8 shadow-float">
@@ -96,7 +96,7 @@ function InvitePage(): ReactElement {
             <p className="py-8 text-center text-[14px] text-[#9B99A6]">Loading invitation...</p>
           ) : inviteError || !invite ? (
             <div className="py-4 text-center">
-              <p className="text-[16px] font-semibold text-[#3D3B4F]">
+              <p className="text-[16px] font-semibold text-[#021D42]">
                 This invitation isn&rsquo;t valid
               </p>
               <p className="mx-auto mt-2 max-w-[300px] text-[13px] text-[#9B9590]">
@@ -105,7 +105,7 @@ function InvitePage(): ReactElement {
               </p>
               <Link
                 to="/login"
-                className="mt-5 inline-flex h-10 items-center rounded-full bg-[#3D3B4F] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2C2B3B]"
+                className="mt-5 inline-flex h-10 items-center rounded-full bg-[#021D42] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2C2B3B]"
               >
                 Go to sign in
               </Link>
@@ -116,12 +116,12 @@ function InvitePage(): ReactElement {
                 <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
                   <Layers className="h-5 w-5 text-foreground" strokeWidth={1.7} />
                 </div>
-                <h1 className="text-[17px] font-semibold tracking-[-0.01em] text-[#3D3B4F]">
+                <h1 className="text-[17px] font-semibold tracking-[-0.01em] text-[#021D42]">
                   Join {invite.workspaceName}
                 </h1>
                 <p className="mt-1 text-[13px] text-[#9B9590]">
                   {invite.invitedBy} invited you to the{' '}
-                  <span className="font-semibold text-[#3D3B4F]">{invite.workspaceName}</span>{' '}
+                  <span className="font-semibold text-[#021D42]">{invite.workspaceName}</span>{' '}
                   workspace as {invite.role === 'owner' ? 'an owner' : 'a member'}.
                 </p>
               </div>
@@ -130,7 +130,7 @@ function InvitePage(): ReactElement {
                 <div>
                   <p className="mb-4 text-[13px] text-[#9B9590]">
                     You&rsquo;re signed in as{' '}
-                    <span className="font-semibold text-[#3D3B4F]">{session.user.email}</span>.
+                    <span className="font-semibold text-[#021D42]">{session.user.email}</span>.
                   </p>
                   <Button
                     onClick={() => void joinAsExisting()}
@@ -144,7 +144,7 @@ function InvitePage(): ReactElement {
               ) : (
                 <form onSubmit={e => void signUpAndJoin(e)} className="space-y-4">
                   <div>
-                    <label className="mb-2 block text-[13px] font-medium text-[#3D3B4F]">
+                    <label className="mb-2 block text-[13px] font-medium text-[#021D42]">
                       Your name
                     </label>
                     <Input
@@ -162,7 +162,7 @@ function InvitePage(): ReactElement {
                     />
                   </div>
                   <div>
-                    <label className="mb-2 block text-[13px] font-medium text-[#3D3B4F]">
+                    <label className="mb-2 block text-[13px] font-medium text-[#021D42]">
                       Email
                     </label>
                     <Input
@@ -181,7 +181,7 @@ function InvitePage(): ReactElement {
                     )}
                   </div>
                   <div>
-                    <label className="mb-2 block text-[13px] font-medium text-[#3D3B4F]">
+                    <label className="mb-2 block text-[13px] font-medium text-[#021D42]">
                       Password
                     </label>
                     <Input
@@ -201,7 +201,7 @@ function InvitePage(): ReactElement {
                   </Button>
                   <p className="text-center text-[12px] text-[#B5B0AA]">
                     Already have an account here?{' '}
-                    <Link to="/login" className="font-semibold text-[#3D3B4F] hover:underline">
+                    <Link to="/login" className="font-semibold text-[#021D42] hover:underline">
                       Sign in
                     </Link>{' '}
                     first, then open this link again.

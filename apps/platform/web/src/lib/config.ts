@@ -15,17 +15,15 @@ interface InstanceConfig {
 }
 
 /**
- * Where "Update" sends the owner: traks.dev/update, told which instance is
- * asking (its own origin, name, and version) so the wizard can show it
- * immediately and pre-select it after the Cloudflare sign-in. Nothing is
- * remembered by traks.dev; the token the owner signs in with is what
- * authorizes the update.
+ * This deployment is operated by GINFORM; version updates are applied by the
+ * platform team, not through a vendor wizard. These helpers remain only so the
+ * (inert) version surfaces type-check.
  */
 export function updateUrl(config: InstanceConfig | undefined): string {
   return wizardUrl('update', config, true);
 }
 
-/** traks.dev/destroy, told which instance is asking (no version needed). */
+/** Instance teardown is a GINFORM platform operation. */
 export function destroyUrl(config: InstanceConfig | undefined): string {
   return wizardUrl('destroy', config, false);
 }
@@ -40,7 +38,9 @@ function wizardUrl(
   if (config?.instanceName) params.set('name', config.instanceName);
   if (withVersion && config?.version) params.set('version', config.version);
   const qs = params.toString();
-  return `https://traks.dev/${flow}${qs ? `?${qs}` : ''}`;
+  void flow;
+  void qs;
+  return 'https://ginform.app';
 }
 
 export function useInstanceConfig(): InstanceConfig | undefined {
@@ -69,22 +69,9 @@ export function useCollectUrl(): string | undefined {
 }
 
 /**
- * Latest published release, from traks.dev's public CORS-open endpoint.
- * Only queried on wizard-deployed instances (version set).
+ * No vendor release feed: GINFORM operates this instance and applies updates
+ * itself. Kept as a stable API for the version surfaces, which stay inert.
  */
 export function useLatestVersion(): string | undefined {
-  const config = useInstanceConfig();
-  const { data } = useQuery({
-    queryKey: ['latest-version'],
-    enabled: Boolean(config?.version),
-    queryFn: async (): Promise<string | undefined> => {
-      const res = await fetch('https://traks.dev/api/deploy/latest-version');
-      if (!res.ok) throw new Error(`latest-version fetch failed: ${res.status}`);
-      const body = (await res.json()) as { data?: { version?: string } };
-      return body.data?.version;
-    },
-    staleTime: 60 * 60 * 1000,
-    retry: 1,
-  });
-  return data;
+  return undefined;
 }

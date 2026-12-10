@@ -1,0 +1,39 @@
+name = "traks-staging-collect"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+# GINFORM staging instance (traks-staging). Self-hosted from
+# https://github.com/shivamanupudi/traks at the commit recorded in
+# docs/CURRENT-STATUS or the deployment handoff.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "traks-staging-db"
+database_id = "6b1188c6-2b05-4389-a06e-9bfb3fca6a98"
+migrations_dir = "../api/src/db/migrations"
+
+# Per-site-key flood guard (counted per colo).
+[[ratelimits]]
+name = "RATE_LIMIT"
+namespace_id = "1001"
+simple = { limit = 6000, period = 60 }
+
+[[analytics_engine_datasets]]
+binding = "METRICS"
+dataset = "traks_staging_collect_metrics"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SiteLiveStore"]
+
+[[durable_objects.bindings]]
+name = "LIVE"
+class_name = "SiteLiveStore"
+
+[[pipelines]]
+binding = "EVENTS"
+stream = "6f8ce68694df4537aee991380a8121f8"
+
+[vars]
+ENVIRONMENT = "production"

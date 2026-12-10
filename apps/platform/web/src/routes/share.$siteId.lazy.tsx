@@ -42,7 +42,7 @@ function SharePage(): ReactElement {
   useEffect(() => {
     if (!site) return;
     const previous = document.title;
-    document.title = `${site.name} analytics · Traks`;
+    document.title = `${site.name} analytics · GINFORM`;
     return () => {
       document.title = previous;
     };
@@ -55,21 +55,21 @@ function SharePage(): ReactElement {
       <header className="sticky top-0 z-40 border-b border-[#ECEAE5] bg-white">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <img src="/logo.svg" alt="Traks" className="h-6 w-6" />
-            <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#3D3B4F]">
-              Traks
+            <img src="/logo.svg" alt="GINFORM Analytics" className="h-6 w-6" />
+            <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#021D42]">
+              GINFORM Analytics
             </span>
             <span className="rounded-[6px] bg-[#F2F1ED] px-1.5 py-0.5 text-[11px] font-medium text-[#6E6C7C]">
               Public dashboard
             </span>
           </div>
           <a
-            href="https://traks.dev"
+            href="https://ginform.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#6E6C7C] transition-colors hover:text-[#3D3B4F]"
+            className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#6E6C7C] transition-colors hover:text-[#021D42]"
           >
-            Analytics by Traks
+            Analytics by GINFORM
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
@@ -85,7 +85,7 @@ function SharePage(): ReactElement {
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F2F1ED]">
               <EyeOff className="h-6 w-6 text-[#9B9590]" strokeWidth={1.7} />
             </div>
-            <p className="text-[17px] font-semibold text-[#3D3B4F]">
+            <p className="text-[17px] font-semibold text-[#021D42]">
               {siteQ.error instanceof ApiError && siteQ.error.status === 404
                 ? 'This dashboard isn’t public'
                 : 'Couldn’t load this dashboard'}

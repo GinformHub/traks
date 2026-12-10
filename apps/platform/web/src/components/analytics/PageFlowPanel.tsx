@@ -137,11 +137,11 @@ function FlowSide({
               className="absolute inset-y-0 left-0 rounded-md bg-muted md:hidden"
               style={{ width: `${(row.sessions / max) * 100}%` }}
             />
-            <span className="relative z-10 min-w-0 truncate text-[13px] text-[#3D3B4F]">
+            <span className="relative z-10 min-w-0 truncate text-[13px] text-[#021D42]">
               {row.name}
             </span>
             <span className="relative z-10 flex shrink-0 items-baseline gap-2 tabular-nums">
-              <span className="text-[13px] font-medium text-[#3D3B4F]">
+              <span className="text-[13px] font-medium text-[#021D42]">
                 {formatNumber(row.sessions)}
               </span>
               <span className="w-8 text-right text-[12px] text-[#9B9590]">
@@ -161,7 +161,7 @@ function FlowSide({
 function PageCard({ page, totals }: { page: string; totals?: PathTotals }): ReactElement {
   const continued = totals ? Math.max(0, totals.visits - totals.exited) : 0;
   return (
-    <div className="flex min-w-0 flex-col gap-2.5 rounded-[16px] bg-[#3D3B4F] p-4 text-white">
+    <div className="flex min-w-0 flex-col gap-2.5 rounded-[16px] bg-[#021D42] p-4 text-white">
       <span className="truncate text-[13.5px] font-semibold" title={page}>
         {page}
       </span>
@@ -176,7 +176,7 @@ function PageCard({ page, totals }: { page: string; totals?: PathTotals }): Reac
           {totals.visits > 0 && (
             <span className="flex h-1.5 overflow-hidden rounded-full bg-white/15" aria-hidden>
               <span
-                className="h-full bg-[#28E99F]"
+                className="h-full bg-[#3F9D4F]"
                 style={{ width: `${(continued / totals.visits) * 100}%` }}
               />
               <span
@@ -188,7 +188,7 @@ function PageCard({ page, totals }: { page: string; totals?: PathTotals }): Reac
           <span className="flex flex-col gap-1 text-[12px] tabular-nums text-[#D8D5CD]">
             <span className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#28E99F]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#3F9D4F]" />
                 Continued
               </span>
               <span className="font-semibold text-white">{share(continued, totals.visits)}</span>
@@ -322,10 +322,10 @@ export function PageFlowPanel({
   return (
     <div className={cn('rounded-[20px] bg-white p-5 shadow-float sm:p-6', className)}>
       <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2.5">
-        <h3 className="text-[15px] font-bold tracking-[-0.01em] text-[#3D3B4F]">Page flow</h3>
+        <h3 className="text-[15px] font-bold tracking-[-0.01em] text-[#021D42]">Page flow</h3>
         {options.length > 0 && (
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex max-w-full items-center gap-1.5 rounded-full border border-[#E6E4DE] py-1 pl-3 pr-2 text-[13px] font-semibold text-[#3D3B4F] hover:bg-[#F2F1ED] transition-colors cursor-pointer sm:max-w-[20rem]">
+            <DropdownMenuTrigger className="flex max-w-full items-center gap-1.5 rounded-full border border-[#E6E4DE] py-1 pl-3 pr-2 text-[13px] font-semibold text-[#021D42] hover:bg-[#F2F1ED] transition-colors cursor-pointer sm:max-w-[20rem]">
               <span className="truncate">{page ?? 'Pick a page'}</span>
               <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#9B9590]" />
             </DropdownMenuTrigger>
@@ -345,8 +345,8 @@ export function PageFlowPanel({
                     p === page && 'bg-[#F2F1ED]'
                   )}
                 >
-                  <span className="min-w-0 flex-1 truncate text-[13px] text-[#3D3B4F]">{p}</span>
-                  {p === page && <Check className="h-3.5 w-3.5 shrink-0 text-[#3D3B4F]" />}
+                  <span className="min-w-0 flex-1 truncate text-[13px] text-[#021D42]">{p}</span>
+                  {p === page && <Check className="h-3.5 w-3.5 shrink-0 text-[#021D42]" />}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
@@ -356,7 +356,7 @@ export function PageFlowPanel({
           <nav aria-label="Pages followed" className="flex min-w-0 flex-wrap items-center gap-1">
             <button
               onClick={() => jumpBack(trail.length - 1)}
-              className="flex items-center gap-1 rounded-full bg-[#F2F1ED] px-2.5 py-1 text-[12px] font-medium text-[#3D3B4F] hover:bg-[#E6E4DE] transition-colors cursor-pointer"
+              className="flex items-center gap-1 rounded-full bg-[#F2F1ED] px-2.5 py-1 text-[12px] font-medium text-[#021D42] hover:bg-[#E6E4DE] transition-colors cursor-pointer"
             >
               <ArrowLeft className="h-3 w-3" strokeWidth={2} />
               Back
@@ -366,14 +366,14 @@ export function PageFlowPanel({
                 <button
                   onClick={() => jumpBack(i)}
                   title={`Back to ${p}`}
-                  className="max-w-[10rem] truncate rounded-md px-1.5 py-0.5 text-[12px] text-[#9B9590] hover:bg-[#F2F1ED] hover:text-[#3D3B4F] transition-colors cursor-pointer"
+                  className="max-w-[10rem] truncate rounded-md px-1.5 py-0.5 text-[12px] text-[#9B9590] hover:bg-[#F2F1ED] hover:text-[#021D42] transition-colors cursor-pointer"
                 >
                   {p}
                 </button>
                 <span className="text-[11px] text-[#B5B0AA]">›</span>
               </span>
             ))}
-            <span className="max-w-[10rem] truncate px-1.5 text-[12px] font-semibold text-[#3D3B4F]">
+            <span className="max-w-[10rem] truncate px-1.5 text-[12px] font-semibold text-[#021D42]">
               {page}
             </span>
           </nav>

@@ -43,17 +43,17 @@ function buildConfig(
   switch (client) {
     case 'claude-code':
       return {
-        title: 'Add Traks to Claude Code',
-        snippet: `claude mcp add --transport http traks ${mcpUrl} \\
+        title: 'Add GINFORM Analytics to Claude Code',
+        snippet: `claude mcp add --transport http ginform-analytics ${mcpUrl} \\
   --header "Authorization: Bearer ${token}"`,
         hint: 'Run once in any project, then ask Claude Code "what were my top pages yesterday?".',
       };
     case 'claude-desktop':
       return {
-        title: 'Add Traks to Claude Desktop',
+        title: 'Add GINFORM Analytics to Claude Desktop',
         snippet: `{
   "mcpServers": {
-    "traks": {
+    "ginform-analytics": {
       "command": "npx",
       "args": [
         "-y", "mcp-remote", "${mcpUrl}",
@@ -66,10 +66,10 @@ function buildConfig(
       };
     case 'cursor':
       return {
-        title: 'Add Traks to Cursor',
+        title: 'Add GINFORM Analytics to Cursor',
         snippet: `{
   "mcpServers": {
-    "traks": {
+    "ginform-analytics": {
       "url": "${mcpUrl}",
       ${jsonHeaders}
     }
@@ -79,10 +79,10 @@ function buildConfig(
       };
     case 'vscode':
       return {
-        title: 'Add Traks to VS Code',
+        title: 'Add GINFORM Analytics to VS Code',
         snippet: `{
   "servers": {
-    "traks": {
+    "ginform-analytics": {
       "type": "http",
       "url": "${mcpUrl}",
       ${jsonHeaders}
@@ -93,10 +93,10 @@ function buildConfig(
       };
     case 'windsurf':
       return {
-        title: 'Add Traks to Windsurf',
+        title: 'Add GINFORM Analytics to Windsurf',
         snippet: `{
   "mcpServers": {
-    "traks": {
+    "ginform-analytics": {
       "serverUrl": "${mcpUrl}",
       ${jsonHeaders}
     }
@@ -106,10 +106,10 @@ function buildConfig(
       };
     case 'zed':
       return {
-        title: 'Add Traks to Zed',
+        title: 'Add GINFORM Analytics to Zed',
         snippet: `{
   "context_servers": {
-    "traks": {
+    "ginform-analytics": {
       "command": {
         "path": "npx",
         "args": [
@@ -223,7 +223,7 @@ function McpPage(): ReactElement {
       variant="outline"
       size="sm"
       onClick={() => void copy(text, tag)}
-      className="h-8 shrink-0 rounded-full px-3 text-[12px] text-[#3D3B4F]"
+      className="h-8 shrink-0 rounded-full px-3 text-[12px] text-[#021D42]"
     >
       {copied === tag ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
       {copied === tag ? 'Copied' : 'Copy'}
@@ -233,7 +233,7 @@ function McpPage(): ReactElement {
   return (
     <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
       <div className="mb-6">
-        <h1 className="text-[26px] font-bold text-[#3D3B4F] tracking-[-0.02em]">MCP server</h1>
+        <h1 className="text-[26px] font-bold text-[#021D42] tracking-[-0.02em]">MCP server</h1>
         <p className="mt-1 max-w-[62ch] text-[14px] text-[#9B9590]">
           Give Claude Code and other agents their own analytics tools: read stats, set up goals and
           funnels, pull the tracking snippet.
@@ -245,7 +245,7 @@ function McpPage(): ReactElement {
         <div className="min-w-0 flex-1 basis-full sm:basis-0">
           <span className={`${EYEBROW} mb-2 block`}>Your MCP endpoint</span>
           <div className="flex items-center gap-2.5">
-            <code className="min-w-0 flex-1 truncate rounded-[10px] bg-[#F2F1ED] px-3.5 py-2.5 font-mono text-[12.5px] text-[#3D3B4F]">
+            <code className="min-w-0 flex-1 truncate rounded-[10px] bg-[#F2F1ED] px-3.5 py-2.5 font-mono text-[12.5px] text-[#021D42]">
               {mcpUrl}
             </code>
             <CopyButton text={mcpUrl} tag="url" />
@@ -264,11 +264,11 @@ function McpPage(): ReactElement {
       <div className="mt-4 grid items-start gap-4 lg:grid-cols-[7fr_5fr]">
         {/* Guided setup */}
         <div className={`${CARD} p-5 sm:p-6`}>
-          <h2 className="mb-5 text-[15px] font-semibold text-[#3D3B4F]">Connect a client</h2>
+          <h2 className="mb-5 text-[15px] font-semibold text-[#021D42]">Connect a client</h2>
 
           <div className="grid grid-cols-[26px_1fr] gap-x-3.5">
             <Step n={1} done>
-              <p className="pt-0.5 text-[13.5px] font-semibold text-[#3D3B4F]">
+              <p className="pt-0.5 text-[13.5px] font-semibold text-[#021D42]">
                 Choose your client
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -280,8 +280,8 @@ function McpPage(): ReactElement {
                     className={cn(
                       'inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12px] transition-colors cursor-pointer',
                       client === c.id
-                        ? 'bg-[#3D3B4F] font-semibold text-white'
-                        : 'border border-[#E6E4DE] bg-white font-medium text-[#6E6C7C] hover:bg-[#F2F1ED] hover:text-[#3D3B4F]'
+                        ? 'bg-[#021D42] font-semibold text-white'
+                        : 'border border-[#E6E4DE] bg-white font-medium text-[#6E6C7C] hover:bg-[#F2F1ED] hover:text-[#021D42]'
                     )}
                   >
                     <img
@@ -296,7 +296,7 @@ function McpPage(): ReactElement {
             </Step>
 
             <Step n={2} done={tokenDone}>
-              <p className="pt-0.5 text-[13.5px] font-semibold text-[#3D3B4F]">Pick a token</p>
+              <p className="pt-0.5 text-[13.5px] font-semibold text-[#021D42]">Pick a token</p>
               <div className="mt-2 flex flex-wrap items-center gap-2.5">
                 <div className="relative min-w-0 flex-1 basis-full sm:basis-0">
                   <select
@@ -306,7 +306,7 @@ function McpPage(): ReactElement {
                       if (minted && e.target.value !== minted.id) setMinted(null);
                     }}
                     disabled={!current}
-                    className="h-10 w-full cursor-pointer appearance-none rounded-[10px] bg-[#F2F1ED] pl-4 pr-9 text-[13px] text-[#3D3B4F] outline-none focus:shadow-[inset_0_0_0_1.5px_var(--ring)] disabled:cursor-default"
+                    className="h-10 w-full cursor-pointer appearance-none rounded-[10px] bg-[#F2F1ED] pl-4 pr-9 text-[13px] text-[#021D42] outline-none focus:shadow-[inset_0_0_0_1.5px_var(--ring)] disabled:cursor-default"
                   >
                     <option value="">Select a token…</option>
                     {tokens.map(t => (
@@ -322,7 +322,7 @@ function McpPage(): ReactElement {
                   size="sm"
                   onClick={() => setCreating(true)}
                   disabled={!current}
-                  className="h-10 rounded-full px-4 text-[12px] text-[#3D3B4F]"
+                  className="h-10 rounded-full px-4 text-[12px] text-[#021D42]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Create token
@@ -348,7 +348,7 @@ function McpPage(): ReactElement {
                   one here to get a paste-ready config.{' '}
                   <Link
                     to="/portal/tokens"
-                    className="font-semibold text-[#6E6C7C] underline-offset-2 hover:text-[#3D3B4F] hover:underline"
+                    className="font-semibold text-[#6E6C7C] underline-offset-2 hover:text-[#021D42] hover:underline"
                   >
                     Manage tokens
                   </Link>
@@ -358,22 +358,22 @@ function McpPage(): ReactElement {
 
             <Step n={3} done={false}>
               <div className="flex items-center justify-between gap-3 pt-0.5">
-                <p className="text-[13.5px] font-semibold text-[#3D3B4F]">{cfg.title}</p>
+                <p className="text-[13.5px] font-semibold text-[#021D42]">{cfg.title}</p>
                 <CopyButton text={cfg.snippet} tag="cmd" />
               </div>
-              <pre className="mt-2 overflow-x-auto rounded-xl border border-[#E6E4DE] bg-white px-4 py-3.5 font-mono text-[12px] leading-[1.7] text-[#3D3B4F]">
+              <pre className="mt-2 overflow-x-auto rounded-xl border border-[#E6E4DE] bg-white px-4 py-3.5 font-mono text-[12px] leading-[1.7] text-[#021D42]">
                 {cfg.snippet}
               </pre>
               <p className="mt-2 text-[12px] leading-relaxed text-[#9B9590]">{cfg.hint}</p>
             </Step>
 
             <Step n={4} done={false} last>
-              <p className="pt-0.5 text-[13.5px] font-semibold text-[#3D3B4F]">Give it the skill</p>
+              <p className="pt-0.5 text-[13.5px] font-semibold text-[#021D42]">Give it the skill</p>
               <p className="mt-1 text-[12px] leading-relaxed text-[#9B9590]">
                 SKILL.md teaches the agent to instrument your site and use these tools well. Put it
                 in{' '}
-                <code className="rounded bg-[#F2F1ED] px-1.5 py-0.5 font-mono text-[11px] text-[#3D3B4F]">
-                  .claude/skills/traks/
+                <code className="rounded bg-[#F2F1ED] px-1.5 py-0.5 font-mono text-[11px] text-[#021D42]">
+                  .claude/skills/ginform-analytics/
                 </code>
                 .
               </p>
@@ -393,7 +393,7 @@ function McpPage(): ReactElement {
         {/* Tools reference */}
         <div className={`${CARD} p-5 sm:p-6`}>
           <div className="flex items-center justify-between">
-            <h2 className="text-[15px] font-semibold text-[#3D3B4F]">Tools</h2>
+            <h2 className="text-[15px] font-semibold text-[#021D42]">Tools</h2>
             <span className="rounded-full bg-[#E3F6EE] px-2.5 py-0.5 text-[11.5px] font-bold text-[#123326]">
               {TOOLS.length}
             </span>
@@ -410,7 +410,7 @@ function McpPage(): ReactElement {
                   i > 0 && 'border-t border-[#F2F1ED]'
                 )}
               >
-                <code className="font-mono text-[12px] font-semibold text-[#3D3B4F]">{t.name}</code>
+                <code className="font-mono text-[12px] font-semibold text-[#021D42]">{t.name}</code>
                 <span className="min-w-0 flex-1 text-[12px] text-[#6E6C7C]">{t.desc}</span>
                 {t.manage && <ScopePill scope="manage" />}
               </div>

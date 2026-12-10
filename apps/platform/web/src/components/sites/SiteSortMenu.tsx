@@ -29,7 +29,7 @@ export function SiteSortMenu({ value, onChange }: SiteSortMenuProps): ReactEleme
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Sort sites"
-        className="flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#E6E4DE] bg-white pl-3.5 pr-3 text-[13px] font-semibold text-[#3D3B4F] cursor-pointer"
+        className="flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#E6E4DE] bg-white pl-3.5 pr-3 text-[13px] font-semibold text-[#021D42] cursor-pointer"
       >
         <ArrowDownUp className="h-[15px] w-[15px] text-[#9B9590]" strokeWidth={1.8} />
         <span className="hidden whitespace-nowrap sm:inline">{SITE_SORT_NAMES[value]}</span>
@@ -44,12 +44,12 @@ export function SiteSortMenu({ value, onChange }: SiteSortMenuProps): ReactEleme
             key={option}
             onClick={() => onChange(option)}
             className={cn(
-              'justify-between rounded-[10px] px-3 py-2.5 text-[13.5px] text-[#3D3B4F]',
+              'justify-between rounded-[10px] px-3 py-2.5 text-[13.5px] text-[#021D42]',
               value === option && 'bg-[#F2F1ED] font-semibold'
             )}
           >
             {SITE_SORT_NAMES[option]}
-            {value === option && <Check className="h-4 w-4 text-[#3D3B4F]" />}
+            {value === option && <Check className="h-4 w-4 text-[#021D42]" />}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

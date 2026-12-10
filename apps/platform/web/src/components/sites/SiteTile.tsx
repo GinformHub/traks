@@ -113,10 +113,10 @@ export function SiteTile({
         <div className="flex items-center gap-3">
           {/* Neutral chip for every site; the tile's hue lives in the chart line only. */}
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-[#F2F1ED] transition-transform duration-300 group-hover:scale-110">
-            <SiteFavicon favicon={site.favicon} size={24} fallbackClassName="text-[#3D3B4F]" />
+            <SiteFavicon favicon={site.favicon} size={24} fallbackClassName="text-[#021D42]" />
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="truncate text-[15px] font-bold leading-tight text-[#3D3B4F]">
+            <h3 className="truncate text-[15px] font-bold leading-tight text-[#021D42]">
               {site.name}
             </h3>
             <span className="mt-0.5 block truncate text-[12px] text-[#B5B0AA]">{site.domain}</span>
@@ -142,7 +142,7 @@ export function SiteTile({
 
         {/* View analytics footer */}
         <div className="mt-4 flex items-center justify-between">
-          <span className="text-[12px] font-semibold text-[#9B9590] transition-colors group-hover:text-[#3D3B4F]">
+          <span className="text-[12px] font-semibold text-[#9B9590] transition-colors group-hover:text-[#021D42]">
             View Analytics
           </span>
           <ArrowRight

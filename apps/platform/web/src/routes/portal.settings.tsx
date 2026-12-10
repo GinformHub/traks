@@ -28,13 +28,13 @@ const CARD = 'rounded-[20px] bg-white p-5 shadow-float sm:p-6';
 /** Section icon tiles: brand ink + mint for settings, coral for delete / leave. */
 const TONE = {
   // Brand: the logo's ink on a light wash of its mint.
-  brand: 'bg-[#28E99F]/20 text-[#3D3B4F]',
+  brand: 'bg-[#3F9D4F]/20 text-[#021D42]',
   coral: 'bg-[#fbe9e3] text-[#c9694f]',
 } as const;
 
 /** Ink primary that reads as "nothing to do" when disabled, not faded mint. */
 const PRIMARY =
-  'shrink-0 bg-[#3D3B4F] px-5 text-[13px] font-semibold text-white shadow-none hover:bg-[#2C2B3B] disabled:bg-[#F2F1ED] disabled:text-[#B5B0AA] disabled:opacity-100';
+  'shrink-0 bg-[#021D42] px-5 text-[13px] font-semibold text-white shadow-none hover:bg-[#2C2B3B] disabled:bg-[#F2F1ED] disabled:text-[#B5B0AA] disabled:opacity-100';
 
 interface SiteRow {
   id: string;
@@ -104,7 +104,7 @@ function SectionCard({
             {icon}
           </span>
           <div className="min-w-0">
-            <h2 className="text-[14.5px] font-semibold text-[#3D3B4F]">{title}</h2>
+            <h2 className="text-[14.5px] font-semibold text-[#021D42]">{title}</h2>
             <p className="mt-0.5 text-[12.5px] leading-relaxed text-[#9B9590]">{sub}</p>
           </div>
         </div>
@@ -130,11 +130,11 @@ function PageHeader(): ReactElement {
 
   return (
     <div className="mb-6">
-      <h1 className="text-[26px] font-bold text-[#3D3B4F] tracking-[-0.02em]">Settings</h1>
+      <h1 className="text-[26px] font-bold text-[#021D42] tracking-[-0.02em]">Settings</h1>
       {current ? (
         <>
           <p className="mt-1 text-[14px] text-[#9B9590]">
-            For the <span className="font-semibold text-[#3D3B4F]">{current.name}</span> workspace
+            For the <span className="font-semibold text-[#021D42]">{current.name}</span> workspace
             {' · '}
             {current.siteCount} {current.siteCount === 1 ? 'site' : 'sites'}
             {memberCount !== undefined &&
@@ -144,12 +144,12 @@ function PageHeader(): ReactElement {
           <p className="mt-2 text-[13.5px] text-[#6E6C7C]">
             {current.role === 'owner' ? (
               <>
-                You are an <span className="font-semibold text-[#3D3B4F]">owner</span> of this
+                You are an <span className="font-semibold text-[#021D42]">owner</span> of this
                 workspace, so you can rename it, set its timezone and delete it.
               </>
             ) : (
               <>
-                You are a <span className="font-semibold text-[#3D3B4F]">member</span> of this
+                You are a <span className="font-semibold text-[#021D42]">member</span> of this
                 workspace. You can view its dashboards; only an owner can change these settings.
               </>
             )}
@@ -337,7 +337,7 @@ function TimezoneSection({
   const clockChip = clock && (
     <div className="flex items-center gap-2 rounded-full bg-[#F2F1ED] px-3 py-1.5">
       <Clock className="h-3.5 w-3.5 text-[#9B9590]" />
-      <span className="text-[13px] font-semibold tabular-nums text-[#3D3B4F]">{clock.time}</span>
+      <span className="text-[13px] font-semibold tabular-nums text-[#021D42]">{clock.time}</span>
       <span className="text-[11.5px] text-[#9B9590]">{clock.day}</span>
     </div>
   );
@@ -354,7 +354,7 @@ function TimezoneSection({
           >
             <span className="flex min-w-0 items-center gap-2">
               <SiteFavicon favicon={s.favicon} size={16} fallbackClassName="text-[#9B9590]" />
-              <span className="truncate text-[12.5px] text-[#3D3B4F]">{s.domain || s.name}</span>
+              <span className="truncate text-[12.5px] text-[#021D42]">{s.domain || s.name}</span>
             </span>
             <span
               title={zone}

@@ -1,5 +1,5 @@
 /**
- * Iceberg table schema for Traks events.
+ * Iceberg table schema for GINFORM Analytics events.
  *
  * Written by the collect Worker via the Pipelines binding.
  * Queried by the api Worker via R2 SQL.

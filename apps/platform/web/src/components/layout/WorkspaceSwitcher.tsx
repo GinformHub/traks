@@ -43,7 +43,7 @@ export function WorkspaceSwitcher(): ReactElement | null {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className="flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-[13.5px] font-medium text-[#3D3B4F] transition-colors hover:bg-[#F2F2F0] focus:outline-none focus-visible:bg-[#F2F2F0]">
+          <button className="flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-[13.5px] font-medium text-[#021D42] transition-colors hover:bg-[#F2F2F0] focus:outline-none focus-visible:bg-[#F2F2F0]">
             <span className="max-w-[72px] truncate min-[360px]:max-w-[140px] sm:max-w-[180px]">
               {current.name}
             </span>
@@ -65,14 +65,14 @@ export function WorkspaceSwitcher(): ReactElement | null {
               className="flex items-center gap-3 px-4 py-2.5 cursor-pointer"
             >
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13.5px] font-medium text-[#3D3B4F]">
+                <span className="block truncate text-[13.5px] font-medium text-[#021D42]">
                   {ws.name}
                 </span>
                 <span className="block text-[11px] text-[#9B9590]">
                   {ws.siteCount} {ws.siteCount === 1 ? 'site' : 'sites'}
                 </span>
               </span>
-              {ws.id === current.id && <Check className="w-4 h-4 shrink-0 text-[#3D3B4F]" />}
+              {ws.id === current.id && <Check className="w-4 h-4 shrink-0 text-[#021D42]" />}
             </DropdownMenuItem>
           ))}
           {canCreate && (
@@ -154,7 +154,7 @@ function CreateWorkspaceDialog({
 
         <DialogBody>
           <div>
-            <label className="mb-2 block text-[13px] font-medium text-[#3D3B4F]">Name</label>
+            <label className="mb-2 block text-[13px] font-medium text-[#021D42]">Name</label>
             <Input
               placeholder="Client projects"
               value={name}

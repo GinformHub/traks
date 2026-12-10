@@ -52,7 +52,7 @@ const app = new Hono<{ Bindings: Bindings }>();
 app.use('/*', cors({ origin: '*' }));
 
 // Health check
-app.get('/', c => c.json({ name: 'traks-collect', status: 'ok' }));
+app.get('/', c => c.json({ name: 'ginform-analytics-collect', status: 'ok' }));
 app.get('/health', c => c.json({ status: 'ok', timestamp: new Date().toISOString() }));
 
 app.get('/t.js', c => {

@@ -163,7 +163,7 @@ function CodeCard({ label, code }: { label?: string; code: string }): ReactEleme
           )}
         </button>
       </div>
-      <pre className="text-[12px] leading-relaxed text-[#3D3B4F] font-mono whitespace-pre-wrap break-all select-all px-4 py-3.5">
+      <pre className="text-[12px] leading-relaxed text-[#021D42] font-mono whitespace-pre-wrap break-all select-all px-4 py-3.5">
         {code}
       </pre>
     </div>
@@ -186,7 +186,7 @@ function InstallModal({
   // Empty until the instance config resolves - never guess the collect origin.
   const snippet = siteKey && collectUrl ? trackerSnippet(siteKey, collectUrl) : '';
   // The shared install guides, with THIS site's real snippet substituted in -
-  // the same content traks.dev/guides shows with a placeholder key.
+  // the same content the install guides show with a placeholder key.
   const rawGuide = findInstallGuide(platform) ?? INSTALL_GUIDES[0];
   const guide = snippet ? guideWithSnippet(rawGuide, siteKey, collectUrl!) : rawGuide;
 
@@ -205,7 +205,7 @@ function InstallModal({
           <DialogTitle>Installation</DialogTitle>
           <DialogDescription>
             Install the tracker on{' '}
-            <span className="font-semibold text-[#3D3B4F]">{site?.domain}</span>. Pick your stack
+            <span className="font-semibold text-[#021D42]">{site?.domain}</span>. Pick your stack
             for exact steps with your site key filled in.
           </DialogDescription>
         </DialogHeader>
@@ -217,7 +217,7 @@ function InstallModal({
             <div className="space-y-4">
               {guide.steps.map((step, i) => (
                 <div key={step.title}>
-                  <p className="text-[13px] font-semibold text-[#3D3B4F]">
+                  <p className="text-[13px] font-semibold text-[#021D42]">
                     {i + 1}. {step.title}
                   </p>
                   {step.body && (
@@ -254,7 +254,7 @@ function InstallModal({
           </Button>
           <Button
             onClick={() => onOpenChange(false)}
-            className="bg-[#3D3B4F] hover:bg-[#2C2B3B] text-white shadow-none text-[13px] px-5 cursor-pointer"
+            className="bg-[#021D42] hover:bg-[#2C2B3B] text-white shadow-none text-[13px] px-5 cursor-pointer"
           >
             <Check className="w-3.5 h-3.5" />
             Done
@@ -348,7 +348,7 @@ function EditSiteModal({
         <DialogBody>
           <div className="space-y-5">
             <div>
-              <label className="mb-2 block text-[13px] font-medium text-[#3D3B4F]">Site Name</label>
+              <label className="mb-2 block text-[13px] font-medium text-[#021D42]">Site Name</label>
               <Input
                 placeholder="My SaaS"
                 value={name}
@@ -365,7 +365,7 @@ function EditSiteModal({
               <FieldError message={touched.name ? nameError : null} />
             </div>
             <div>
-              <label className="mb-2 block text-[13px] font-medium text-[#3D3B4F]">Domain</label>
+              <label className="mb-2 block text-[13px] font-medium text-[#021D42]">Domain</label>
               <Input
                 placeholder="example.com"
                 value={domain}
@@ -392,7 +392,7 @@ function EditSiteModal({
               )}
             </div>
             <div>
-              <label className="mb-2 block text-[13px] font-medium text-[#3D3B4F]">Timezone</label>
+              <label className="mb-2 block text-[13px] font-medium text-[#021D42]">Timezone</label>
               <TimezoneSelect
                 value={timezone}
                 onChange={tz => {
@@ -473,13 +473,13 @@ function DeleteSiteModal({
           <DialogDescription>
             This permanently removes the site, its tracking keys, goals, segments and funnels, and
             cuts off access to all of its analytics. Raw events already collected stay in your R2
-            bucket but can never be viewed from Traks again. This cannot be undone.
+            bucket but can never be viewed from GINFORM Analytics again. This cannot be undone.
           </DialogDescription>
         </DialogHeader>
 
         <DialogBody>
           <div className="space-y-3">
-            <p className="text-[13px] text-[#3D3B4F]">
+            <p className="text-[13px] text-[#021D42]">
               Type <span className="font-semibold select-all">{site?.domain}</span> to confirm:
             </p>
             <Input
@@ -587,7 +587,7 @@ function MetricTile({
       <span
         className={cn(
           'text-[21px] sm:text-[25px] leading-none tracking-[-0.02em] tabular-nums',
-          active || !onClick ? 'font-bold text-[#3D3B4F]' : 'font-semibold text-[#6E6C7C]'
+          active || !onClick ? 'font-bold text-[#021D42]' : 'font-semibold text-[#6E6C7C]'
         )}
       >
         {value}
@@ -596,7 +596,7 @@ function MetricTile({
         <span
           className={cn(
             'flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10.5px] font-bold',
-            isGood ? 'bg-[#28E99F]/15 text-[#2E7D57]' : 'bg-[#E07A5F]/15 text-[#B3402F]'
+            isGood ? 'bg-[#3F9D4F]/15 text-[#2E7D57]' : 'bg-[#E07A5F]/15 text-[#B3402F]'
           )}
         >
           {delta.isPositive ? (
@@ -612,7 +612,7 @@ function MetricTile({
       {/* Active indicator: the same ink underline as the nav tabs */}
       <span
         className={cn(
-          'absolute inset-x-3.5 bottom-0 h-[2px] rounded-t-full bg-[#3D3B4F] transition-opacity sm:inset-x-[22px]',
+          'absolute inset-x-3.5 bottom-0 h-[2px] rounded-t-full bg-[#021D42] transition-opacity sm:inset-x-[22px]',
           active ? 'opacity-100' : 'opacity-0'
         )}
       />
@@ -713,7 +713,7 @@ function ChartCard({
       {/* Chart */}
       <div className="px-4 pb-4 pt-5 sm:px-6">
         <div className="mb-3.5 flex items-baseline justify-between">
-          <h3 className="text-[15px] font-bold tracking-[-0.01em] text-[#3D3B4F]">
+          <h3 className="text-[15px] font-bold tracking-[-0.01em] text-[#021D42]">
             {metric === 'visitors'
               ? 'Unique Visitors'
               : metric === 'pageviews'
@@ -748,7 +748,7 @@ function IconTip({ label, children }: { label: string; children: ReactNode }): R
   return (
     <span className="group relative flex">
       {children}
-      <span className="pointer-events-none absolute -bottom-8 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-lg bg-[#3D3B4F] px-2.5 py-1 text-[11px] font-medium text-[#F9F8F6] opacity-0 transition-opacity delay-150 duration-100 group-hover:opacity-100 [@media(hover:none)]:hidden">
+      <span className="pointer-events-none absolute -bottom-8 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-lg bg-[#021D42] px-2.5 py-1 text-[11px] font-medium text-[#F9F8F6] opacity-0 transition-opacity delay-150 duration-100 group-hover:opacity-100 [@media(hover:none)]:hidden">
         {label}
       </span>
     </span>
@@ -866,7 +866,7 @@ function SegmentsMenu({
                 className="group flex items-center justify-between gap-2 px-4 py-2.5 cursor-pointer"
               >
                 <span className="min-w-0">
-                  <span className="block truncate text-[13px] font-medium text-[#3D3B4F]">
+                  <span className="block truncate text-[13px] font-medium text-[#021D42]">
                     {segment.name}
                   </span>
                   <span className="block truncate text-[11px] text-[#9B9590]">
@@ -894,7 +894,7 @@ function SegmentsMenu({
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onClick={() => setSaveOpen(true)}
-                className="flex items-center gap-2.5 px-4 py-2.5 cursor-pointer text-[13px] font-medium text-[#3D3B4F]"
+                className="flex items-center gap-2.5 px-4 py-2.5 cursor-pointer text-[13px] font-medium text-[#021D42]"
               >
                 <BookmarkPlus className="h-4 w-4 text-[#6E6C7C]" />
                 Save current filters…
@@ -922,7 +922,7 @@ function SegmentsMenu({
                 {activeEntries.map(([key, value]) => (
                   <span
                     key={key}
-                    className="flex items-center gap-1.5 rounded-full bg-muted py-1 px-3 text-[12px] text-[#3D3B4F]"
+                    className="flex items-center gap-1.5 rounded-full bg-muted py-1 px-3 text-[12px] text-[#021D42]"
                   >
                     {key === 'props' ? (
                       <span className="max-w-[220px] truncate font-medium">
@@ -966,7 +966,7 @@ function SegmentsMenu({
               onClick={() => createSegment.mutate()}
               disabled={name.trim().length === 0}
               isLoading={createSegment.isPending}
-              className="bg-[#3D3B4F] hover:bg-[#2C2B3B] text-white shadow-none text-[13px] px-5 cursor-pointer"
+              className="bg-[#021D42] hover:bg-[#2C2B3B] text-white shadow-none text-[13px] px-5 cursor-pointer"
             >
               <BookmarkPlus className="w-3.5 h-3.5" />
               Save segment
@@ -1627,13 +1627,13 @@ export function SiteDashboard({
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-muted">
             <Globe className="h-8 w-8 text-[#9B9590]" />
           </div>
-          <p className="text-[17px] font-semibold text-[#3D3B4F]">Site not found</p>
+          <p className="text-[17px] font-semibold text-[#021D42]">Site not found</p>
           <p className="mx-auto mt-2 max-w-sm text-[14px] text-[#9B9590]">
             It may have been deleted, or this link points somewhere that no longer exists.
           </p>
           <Link
             to="/portal/sites"
-            className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#3D3B4F] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2C2B3B]"
+            className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#021D42] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2C2B3B]"
           >
             Back to sites
           </Link>
@@ -1740,7 +1740,7 @@ export function SiteDashboard({
               )}
             </span>
             <div className="min-w-0">
-              <h1 className="truncate text-[21px] font-bold leading-tight text-[#3D3B4F] tracking-[-0.025em]">
+              <h1 className="truncate text-[21px] font-bold leading-tight text-[#021D42] tracking-[-0.025em]">
                 {site?.name || 'Analytics'}
               </h1>
               {/* Domain · Public · live, separated by small dots. */}

@@ -47,7 +47,7 @@ const ROW_GRID =
 
 // Deterministic avatar tint per person - the chart palette, so the roster
 // reads with the rest of the product.
-const AVATAR_COLORS = ['#3D3B4F', '#5B9A6F', '#6B8EAD', '#D4A574', '#E07A5F'];
+const AVATAR_COLORS = ['#021D42', '#5B9A6F', '#6B8EAD', '#D4A574', '#E07A5F'];
 
 /**
  * Members (owner view): the roster as a table on the left - people, then
@@ -61,7 +61,7 @@ function MembersPage(): ReactElement {
   return (
     <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
       <div className="mb-6">
-        <h1 className="text-[26px] font-bold text-[#3D3B4F] tracking-[-0.02em]">Members</h1>
+        <h1 className="text-[26px] font-bold text-[#021D42] tracking-[-0.02em]">Members</h1>
         <p className="mt-1 max-w-[62ch] text-[14px] text-[#9B9590]">
           {current ? `People with access to ${current.name}. ` : 'People with access. '}
           Members view dashboards; owners manage sites, tokens and invites.
@@ -75,7 +75,7 @@ function MembersPage(): ReactElement {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-muted">
             <Users className="h-6 w-6 text-[#9B9590]" strokeWidth={1.6} />
           </div>
-          <p className="text-[15px] font-semibold text-[#3D3B4F]">Owners manage members</p>
+          <p className="text-[15px] font-semibold text-[#021D42]">Owners manage members</p>
           <p className="mx-auto mt-2 max-w-sm text-[13px] text-[#9B9590]">
             Only a workspace owner can view and invite members here.
           </p>
@@ -148,7 +148,7 @@ function OwnerView({
       {/* Roster */}
       <div className={`${CARD} overflow-hidden`}>
         <div className="flex items-center justify-between gap-3 px-5 pb-2.5 pt-4">
-          <p className="text-[14px] font-semibold text-[#3D3B4F]">
+          <p className="text-[14px] font-semibold text-[#021D42]">
             {members.length} {members.length === 1 ? 'member' : 'members'}
             <span className="font-normal text-[#9B9590]">
               {' '}
@@ -172,7 +172,7 @@ function OwnerView({
               <div className="flex min-w-0 items-center gap-3">
                 <Avatar name={m.name || m.email} index={i} />
                 <div className="flex min-w-0 flex-col">
-                  <span className="flex min-w-0 items-center gap-1.5 text-[13.5px] font-semibold text-[#3D3B4F]">
+                  <span className="flex min-w-0 items-center gap-1.5 text-[13.5px] font-semibold text-[#021D42]">
                     <span className="truncate">{m.name || m.email.split('@')[0]}</span>
                     {isMe && <span className="shrink-0 font-normal text-[#9B9590]">(you)</span>}
                     <span className="shrink-0 sm:hidden">
@@ -369,11 +369,11 @@ function InvitePanel({ workspaceId }: { workspaceId: string }): ReactElement {
   return (
     <div className={`${CARD} p-[22px]`}>
       <div className="mb-4 flex items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#F2F1ED] text-[#3D3B4F]">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#F2F1ED] text-[#021D42]">
           <Users className="h-[18px] w-[18px]" strokeWidth={1.8} />
         </span>
         <div className="flex min-w-0 flex-col">
-          <span className="text-[14px] font-semibold text-[#3D3B4F]">Invite someone</span>
+          <span className="text-[14px] font-semibold text-[#021D42]">Invite someone</span>
           <span className="text-[12px] text-[#9B9590]">
             You get a link to share - no email is sent
           </span>
@@ -389,7 +389,7 @@ function InvitePanel({ workspaceId }: { workspaceId: string }): ReactElement {
             </p>
           </div>
           <div className="flex items-center gap-2 rounded-[14px] bg-[#F2F1ED] py-2.5 pl-3.5 pr-2.5">
-            <code className="min-w-0 flex-1 truncate font-mono text-[12px] text-[#3D3B4F]">
+            <code className="min-w-0 flex-1 truncate font-mono text-[12px] text-[#021D42]">
               {inviteUrl}
             </code>
             <Button variant="dark" size="sm" onClick={() => void copy()} className="text-[12px]">
@@ -480,18 +480,18 @@ function RoleChoice({
       type="button"
       onClick={() => onChange(value)}
       className={`flex gap-2.5 rounded-xl px-3 py-2.5 text-left transition-colors cursor-pointer ${
-        on ? 'bg-white shadow-[inset_0_0_0_1.5px_#3D3B4F]' : 'bg-[#F2F1ED] hover:bg-[#E6E4DE]'
+        on ? 'bg-white shadow-[inset_0_0_0_1.5px_#021D42]' : 'bg-[#F2F1ED] hover:bg-[#E6E4DE]'
       }`}
     >
       <span
         className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
-          on ? 'bg-[#3D3B4F]' : 'shadow-[inset_0_0_0_1.5px_#C7C6D2]'
+          on ? 'bg-[#021D42]' : 'shadow-[inset_0_0_0_1.5px_#C7C6D2]'
         }`}
       >
-        {on && <span className="h-[5px] w-[5px] rounded-full bg-[#28E99F]" />}
+        {on && <span className="h-[5px] w-[5px] rounded-full bg-[#3F9D4F]" />}
       </span>
       <span className="flex flex-col">
-        <span className="text-[13px] font-semibold text-[#3D3B4F]">{title}</span>
+        <span className="text-[13px] font-semibold text-[#021D42]">{title}</span>
         <span className="text-[11.5px] leading-snug text-[#9B9590]">{desc}</span>
       </span>
     </button>
@@ -516,7 +516,7 @@ function Avatar({ name, index }: { name: string; index: number }): ReactElement 
 
 function RolePill({ role }: { role: Role }): ReactElement {
   return role === 'owner' ? (
-    <span className="inline-flex rounded-full bg-[#3D3B4F] px-2 py-0.5 text-[11px] font-medium text-white">
+    <span className="inline-flex rounded-full bg-[#021D42] px-2 py-0.5 text-[11px] font-medium text-white">
       Owner
     </span>
   ) : (

@@ -75,12 +75,12 @@ export function GoalsPanel({
   return (
     <div className={cn('rounded-[20px] bg-white p-5 shadow-float sm:p-6', className)}>
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h3 className="text-[15px] font-bold tracking-[-0.01em] text-[#3D3B4F]">Goals</h3>
+        <h3 className="text-[15px] font-bold tracking-[-0.01em] text-[#021D42]">Goals</h3>
         <div className="flex items-center gap-2">
           {onManage && hasGoals && (
             <button
               onClick={onManage}
-              className="rounded-full border border-[#E6E4DE] px-3.5 py-1.5 text-[12px] font-semibold text-[#6E6C7C] hover:bg-[#F2F1ED] hover:text-[#3D3B4F] transition-colors cursor-pointer"
+              className="rounded-full border border-[#E6E4DE] px-3.5 py-1.5 text-[12px] font-semibold text-[#6E6C7C] hover:bg-[#F2F1ED] hover:text-[#021D42] transition-colors cursor-pointer"
             >
               All goals
             </button>
@@ -88,7 +88,7 @@ export function GoalsPanel({
           {onAdd && (
             <button
               onClick={onAdd}
-              className="flex items-center gap-1.5 rounded-full bg-[#3D3B4F] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[#2C2B3B] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 rounded-full bg-[#021D42] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[#2C2B3B] transition-colors cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               Add goal
@@ -134,7 +134,7 @@ export function GoalsPanel({
                   className="flex min-h-[124px] flex-col justify-between rounded-[14px] bg-[#fdf1ed] p-3.5"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-semibold text-[#3D3B4F]">{goal.name}</p>
+                    <p className="truncate text-[13px] font-semibold text-[#021D42]">{goal.name}</p>
                     <p className="mt-1 text-[12px] leading-snug text-[#e07a5f]">
                       Delete this goal? Past reports keep its history.
                     </p>
@@ -162,7 +162,7 @@ export function GoalsPanel({
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate text-[13px] font-semibold text-[#3D3B4F]">
+                      <p className="truncate text-[13px] font-semibold text-[#021D42]">
                         {goal.name}
                       </p>
                       <p
@@ -178,14 +178,14 @@ export function GoalsPanel({
                         <DropdownMenu>
                           <DropdownMenuTrigger
                             aria-label={`${goal.name} options`}
-                            className="-mr-1 flex h-6 w-6 items-center justify-center rounded-lg text-[#B5B0AA] transition-colors hover:bg-[#E6E4DE] hover:text-[#3D3B4F] cursor-pointer"
+                            className="-mr-1 flex h-6 w-6 items-center justify-center rounded-lg text-[#B5B0AA] transition-colors hover:bg-[#E6E4DE] hover:text-[#021D42] cursor-pointer"
                           >
                             <MoreHorizontal className="h-4 w-4" />
                           </DropdownMenuTrigger>
                           <DropdownMenuContent className="w-36 border-0 shadow-float-lg">
                             <DropdownMenuItem
                               onClick={() => onEdit?.(goal)}
-                              className="text-[12.5px] text-[#3D3B4F]"
+                              className="text-[12.5px] text-[#021D42]"
                             >
                               <Pencil className="h-3.5 w-3.5 text-[#6E6C7C]" />
                               Edit
@@ -193,7 +193,7 @@ export function GoalsPanel({
                             {onDuplicate && (
                               <DropdownMenuItem
                                 onClick={() => onDuplicate(goal)}
-                                className="text-[12.5px] text-[#3D3B4F]"
+                                className="text-[12.5px] text-[#021D42]"
                               >
                                 <Copy className="h-3.5 w-3.5 text-[#6E6C7C]" />
                                 Duplicate
@@ -216,12 +216,12 @@ export function GoalsPanel({
                   </div>
                   {/* Phones: rate beside its bar, so a stack of goals stays short. */}
                   <div className="mt-2.5 flex items-center gap-3 sm:block">
-                    <p className="shrink-0 text-[20px] font-bold leading-none tracking-[-0.02em] tabular-nums text-[#3D3B4F] sm:text-[24px]">
+                    <p className="shrink-0 text-[20px] font-bold leading-none tracking-[-0.02em] tabular-nums text-[#021D42] sm:text-[24px]">
                       {goal.conversionRate}%
                     </p>
                     <div className="h-1 flex-1 overflow-hidden rounded-full bg-[#E6E4DE] sm:mt-2.5">
                       <div
-                        className="h-full rounded-full bg-[#3D3B4F]"
+                        className="h-full rounded-full bg-[#021D42]"
                         style={{ width: `${Math.min(goal.conversionRate, 100)}%` }}
                       />
                     </div>
@@ -235,7 +235,7 @@ export function GoalsPanel({
             {onAdd && (
               <button
                 onClick={onAdd}
-                className="hidden min-h-[124px] items-center justify-center gap-1.5 rounded-[14px] border-[1.5px] border-dashed sm:flex border-[#E6E4DE] text-[12.5px] font-semibold text-[#9B9590] hover:border-[#cbcad4] hover:text-[#3D3B4F] transition-colors cursor-pointer"
+                className="hidden min-h-[124px] items-center justify-center gap-1.5 rounded-[14px] border-[1.5px] border-dashed sm:flex border-[#E6E4DE] text-[12.5px] font-semibold text-[#9B9590] hover:border-[#cbcad4] hover:text-[#021D42] transition-colors cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 New goal

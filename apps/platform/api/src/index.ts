@@ -28,7 +28,7 @@ app.use('/api/*', async (c, next) => {
 
 // Health - /api/health is the canonical path (the traks.dev/api/* zone route
 // only forwards /api/*); the root paths remain for direct worker access.
-app.get('/', c => c.json({ name: 'traks-api', status: 'ok' }));
+app.get('/', c => c.json({ name: 'ginform-analytics-api', status: 'ok' }));
 const health = (c: { env: Bindings; json: (o: unknown) => Response }): Response =>
   c.json({ status: 'ok', timestamp: new Date().toISOString(), version: c.env.TRAKS_VERSION });
 app.get('/health', c => health(c));

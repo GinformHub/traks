@@ -51,9 +51,9 @@ function quickRanges(today: string): { label: string; from: string; to: string }
 }
 
 const NAV_BUTTON =
-  'flex h-8 w-8 items-center justify-center rounded-[10px] text-[#6E6C7C] transition-colors hover:bg-[#F2F1ED] hover:text-[#3D3B4F] disabled:pointer-events-none disabled:text-[#D9D5CF] cursor-pointer';
+  'flex h-8 w-8 items-center justify-center rounded-[10px] text-[#6E6C7C] transition-colors hover:bg-[#F2F1ED] hover:text-[#021D42] disabled:pointer-events-none disabled:text-[#D9D5CF] cursor-pointer';
 
-const FOCUS_RING = 'outline-none focus-visible:shadow-[inset_0_0_0_1.5px_#3D3B4F]';
+const FOCUS_RING = 'outline-none focus-visible:shadow-[inset_0_0_0_1.5px_#021D42]';
 
 /**
  * Range picker: quick ranges and a month calendar whose title zooms out to
@@ -151,13 +151,13 @@ export function DateRangePanel({
         className={cn(
           'min-w-0 flex-1 rounded-xl bg-[#F2F1ED] px-3 py-2 text-left transition-shadow cursor-pointer',
           FOCUS_RING,
-          next && 'shadow-[inset_0_0_0_1.5px_#3D3B4F]'
+          next && 'shadow-[inset_0_0_0_1.5px_#021D42]'
         )}
       >
         <span className="block text-[11px] font-semibold text-[#6E6C7C]">
           {which === 'from' ? 'From' : 'To'}
         </span>
-        <span className="block truncate text-[13.5px] font-semibold text-[#3D3B4F]">
+        <span className="block truncate text-[13.5px] font-semibold text-[#021D42]">
           {formatDay(day, true)}
         </span>
       </button>
@@ -210,7 +210,7 @@ export function DateRangePanel({
             zoom === 'days' ? `${monthTitle}, choose a month` : `${cursor.y}, choose a year`
           }
           className={cn(
-            'rounded-[10px] px-2.5 py-1 text-[14px] font-semibold text-[#3D3B4F] transition-colors hover:bg-[#F2F1ED] disabled:hover:bg-transparent cursor-pointer disabled:cursor-default',
+            'rounded-[10px] px-2.5 py-1 text-[14px] font-semibold text-[#021D42] transition-colors hover:bg-[#F2F1ED] disabled:hover:bg-transparent cursor-pointer disabled:cursor-default',
             FOCUS_RING
           )}
         >
@@ -292,11 +292,11 @@ export function DateRangePanel({
                     'flex h-[34px] w-[34px] items-center justify-center rounded-full text-[13px] tabular-nums transition-colors cursor-pointer',
                     FOCUS_RING,
                     isEnd
-                      ? 'bg-[#3D3B4F] font-semibold text-white'
+                      ? 'bg-[#021D42] font-semibold text-white'
                       : disabled
                         ? 'cursor-default text-[#D3CFC9]'
-                        : 'text-[#3D3B4F] hover:bg-[#E6E4DE]',
-                    day === today && !isEnd && 'font-semibold shadow-[inset_0_0_0_1.5px_#28E99F]'
+                        : 'text-[#021D42] hover:bg-[#E6E4DE]',
+                    day === today && !isEnd && 'font-semibold shadow-[inset_0_0_0_1.5px_#3F9D4F]'
                   )}
                 >
                   {Number(day.slice(8))}
@@ -328,8 +328,8 @@ export function DateRangePanel({
                   disabled
                     ? 'cursor-default text-[#D3CFC9]'
                     : holds
-                      ? 'bg-[#EEEDE8] font-semibold text-[#3D3B4F] hover:bg-[#E6E4DE]'
-                      : 'text-[#3D3B4F] hover:bg-[#F2F1ED]'
+                      ? 'bg-[#EEEDE8] font-semibold text-[#021D42] hover:bg-[#E6E4DE]'
+                      : 'text-[#021D42] hover:bg-[#F2F1ED]'
                 )}
               >
                 {new Date(cursor.y, m, 1).toLocaleDateString(undefined, { month: 'short' })}
@@ -363,8 +363,8 @@ export function DateRangePanel({
                   disabled
                     ? 'cursor-default text-[#D3CFC9]'
                     : holds
-                      ? 'bg-[#EEEDE8] font-semibold text-[#3D3B4F] hover:bg-[#E6E4DE]'
-                      : 'text-[#3D3B4F] hover:bg-[#F2F1ED]'
+                      ? 'bg-[#EEEDE8] font-semibold text-[#021D42] hover:bg-[#E6E4DE]'
+                      : 'text-[#021D42] hover:bg-[#F2F1ED]'
                 )}
               >
                 {y}
@@ -384,12 +384,12 @@ export function DateRangePanel({
         type="button"
         onClick={() => choose(range)}
         className={cn(
-          'text-[13px] text-[#3D3B4F] transition-colors cursor-pointer',
+          'text-[13px] text-[#021D42] transition-colors cursor-pointer',
           FOCUS_RING,
           stacked
             ? cn(
                 'rounded-full border px-3 py-1.5',
-                on ? 'border-[#3D3B4F] font-semibold' : 'border-[#E6E4DE] hover:bg-[#F2F1ED]'
+                on ? 'border-[#021D42] font-semibold' : 'border-[#E6E4DE] hover:bg-[#F2F1ED]'
               )
             : cn(
                 'rounded-[10px] px-2.5 py-2 text-left',

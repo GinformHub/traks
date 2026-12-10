@@ -4,26 +4,26 @@
  */
 export function skillMarkdown(origin: string, collectUrl: string): string {
   return `---
-name: traks-analytics
-description: Instrument a website with Traks analytics (privacy-first, self-hosted) and configure its goals and funnels over MCP. Use when adding analytics, tracking custom events, or defining conversion goals/funnels for a site tracked by Traks.
+name: ginform-analytics
+description: Instrument a website with GINFORM Analytics (privacy-first, self-hosted) and configure its goals and funnels over MCP. Use when adding analytics, tracking custom events, or defining conversion goals/funnels for a site tracked by GINFORM Analytics.
 ---
 
-# Traks Analytics
+# GINFORM Analytics
 
-Traks is a privacy-first, cookieless analytics instance at ${origin}.
+GINFORM Analytics is a privacy-first, cookieless analytics instance at ${origin}.
 You have two jobs, done together:
 
 1. **Instrument the site's code**: install the tracker, fire custom events.
-2. **Configure Traks over MCP**: create the matching goals and funnels.
+2. **Configure GINFORM Analytics over MCP**: create the matching goals and funnels.
 
 ## Connect (MCP)
 
-The Traks MCP server is at \`${origin}/api/mcp\` (Streamable HTTP), authorized
+The GINFORM Analytics MCP server is at \`${origin}/api/mcp\` (Streamable HTTP), authorized
 with a personal API token header. If not already connected:
 
 \`\`\`sh
-claude mcp add --transport http traks ${origin}/api/mcp \\
-  --header "Authorization: Bearer <TRAKS_API_TOKEN>"
+claude mcp add --transport http ginform-analytics ${origin}/api/mcp \\
+  --header "Authorization: Bearer <GINFORM_ANALYTICS_API_TOKEN>"
 \`\`\`
 
 Start every task with \`list_sites\` to get the site id.
@@ -45,11 +45,11 @@ of every page:
 ### Custom events
 
 \`\`\`js
-window.traks(name, props?, value?)
+window.ginformAnalytics(name, props?, value?)
 // examples
-traks('signup', { plan: 'pro' });
-traks('purchase', { sku: 'T100' }, 49.99);
-traks('console_click', { location: 'pricing' });
+ginformAnalytics('signup', { plan: 'pro' });
+ginformAnalytics('purchase', { sku: 'T100' }, 49.99);
+ginformAnalytics('console_click', { location: 'pricing' });
 \`\`\`
 
 - \`name\`: short snake_case verb phrases ('signup', 'trial_start').
@@ -58,7 +58,7 @@ traks('console_click', { location: 'pricing' });
   not timestamps or ids).
 - \`value\`: optional number, summed in the dashboard.
 - Guard for SSR: only call in browser context, after the script tag exists.
-  \`window.traks\` is safe to call before the script loads (it queues).
+  \`window.ginformAnalytics\` is safe to call before the script loads (it queues).
 
 ## Configuring goals
 
@@ -106,7 +106,7 @@ options as goals:
 
 ## Privacy rules (do not violate)
 
-Traks is cookieless and stores no PII. Never put emails, user ids, or any
+GINFORM Analytics is cookieless and stores no PII. Never put emails, user ids, or any
 personal data into event names, props, or pathnames.
 `;
 }

@@ -105,7 +105,7 @@ export function PanelTabs({
           className={cn(
             'shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium transition-all cursor-pointer',
             activeTab === tab.key
-              ? 'bg-white text-[#3D3B4F]'
+              ? 'bg-white text-[#021D42]'
               : 'text-[#9B9590] hover:text-[#6b6560]'
           )}
         >
@@ -147,7 +147,7 @@ export function PanelCard({
     >
       {/* Header: title + tabs */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
-        <h3 className="truncate text-[15px] font-bold tracking-[-0.01em] text-[#3D3B4F]">
+        <h3 className="truncate text-[15px] font-bold tracking-[-0.01em] text-[#021D42]">
           {title}
         </h3>
         {headerAction}
@@ -163,7 +163,7 @@ export function PanelCard({
           {onRetry && (
             <button
               onClick={onRetry}
-              className="mt-2 rounded-full bg-muted px-3 py-1 text-[12px] font-semibold text-[#3D3B4F] transition-colors hover:bg-[#E6E4DE]"
+              className="mt-2 rounded-full bg-muted px-3 py-1 text-[12px] font-semibold text-[#021D42] transition-colors hover:bg-[#E6E4DE]"
             >
               Try again
             </button>
@@ -219,9 +219,9 @@ export function PanelCard({
                 />
                 <span className="relative z-10 flex min-w-0 items-center gap-2 pr-4">
                   {item.icon && <span className="flex shrink-0 items-center">{item.icon}</span>}
-                  <span className="truncate text-[13px] text-[#3D3B4F]">{display || '(none)'}</span>
+                  <span className="truncate text-[13px] text-[#021D42]">{display || '(none)'}</span>
                 </span>
-                <div className="relative z-10 flex shrink-0 gap-5 text-[13px] font-medium tabular-nums text-[#3D3B4F]">
+                <div className="relative z-10 flex shrink-0 gap-5 text-[13px] font-medium tabular-nums text-[#021D42]">
                   <span className="w-12 text-right">{formatNumber(item.visitors)}</span>
                   {showPageviews && (
                     <span className="w-12 text-right">{formatNumber(item.pageviews || 0)}</span>

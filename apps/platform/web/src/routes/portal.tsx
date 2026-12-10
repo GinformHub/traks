@@ -1,6 +1,5 @@
 import { createFileRoute, useNavigate, useLocation, Link, Outlet } from '@tanstack/react-router';
 import { useCallback, useEffect, useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
 import {
   User,
   ChevronDown,
@@ -15,7 +14,6 @@ import {
   Mail,
   Copy,
   Check,
-  Github,
   Menu,
 } from 'lucide-react';
 import { authClient } from '@/lib/auth-client';
@@ -110,9 +108,9 @@ function PortalHeader(): React.ReactNode {
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
         <div className="flex h-full min-w-0 items-center">
           <Link to="/portal/sites" className="flex shrink-0 items-center gap-2">
-            <img src="/logo.svg" alt="Traks" className="h-6 w-6" />
-            <span className="hidden lg:block text-[15px] font-semibold tracking-[-0.01em] text-[#3D3B4F]">
-              Traks
+            <img src="/logo.svg" alt="GINFORM Analytics" className="h-6 w-6" />
+            <span className="hidden lg:block text-[15px] font-semibold tracking-[-0.01em] text-[#021D42]">
+              GINFORM Analytics
             </span>
           </Link>
           <BreadcrumbSlash />
@@ -137,7 +135,7 @@ function PortalHeader(): React.ReactNode {
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[#3D3B4F] transition-colors hover:bg-[#F2F1ED] lg:hidden cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[#021D42] transition-colors hover:bg-[#F2F1ED] lg:hidden cursor-pointer"
           >
             {menuOpen ? (
               <X className="h-[18px] w-[18px]" strokeWidth={1.8} />
@@ -184,7 +182,7 @@ function MobileNav({
       <div
         aria-hidden
         onClick={onClose}
-        className="fixed inset-x-0 bottom-0 top-14 bg-[#3D3B4F]/20 lg:hidden animate-in fade-in-0 duration-150"
+        className="fixed inset-x-0 bottom-0 top-14 bg-[#021D42]/20 lg:hidden animate-in fade-in-0 duration-150"
       />
       <nav
         id="mobile-nav"
@@ -201,8 +199,8 @@ function MobileNav({
               onClick={onClose}
               className={`flex h-11 items-center rounded-[10px] px-3 text-[15px] transition-colors ${
                 isActive
-                  ? 'bg-[#F2F1ED] font-semibold text-[#3D3B4F]'
-                  : 'text-[#6F6D7A] hover:bg-[#F2F2F0] hover:text-[#3D3B4F]'
+                  ? 'bg-[#F2F1ED] font-semibold text-[#021D42]'
+                  : 'text-[#6F6D7A] hover:bg-[#F2F2F0] hover:text-[#021D42]'
               }`}
             >
               {tab.label}
@@ -237,29 +235,27 @@ function HeaderTab({
       <span
         className={`rounded-[7px] px-2.5 py-1.5 text-[13.5px] transition-colors ${
           isActive
-            ? 'font-semibold text-[#3D3B4F]'
-            : 'text-[#6F6D7A] hover:bg-[#F2F2F0] hover:text-[#3D3B4F]'
+            ? 'font-semibold text-[#021D42]'
+            : 'text-[#6F6D7A] hover:bg-[#F2F2F0] hover:text-[#021D42]'
         }`}
       >
         {children}
       </span>
       {isActive && (
-        <span className="absolute inset-x-3 -bottom-px h-[2px] rounded-t-sm bg-[#3D3B4F]" />
+        <span className="absolute inset-x-3 -bottom-px h-[2px] rounded-t-sm bg-[#021D42]" />
       )}
     </Link>
   );
 }
 
 /**
- * "A newer Traks is available" - only on wizard-deployed instances (version
- * var present). Checks traks.dev's public latest-version endpoint (CORS-open)
- * and links to traks.dev/update with this instance's own origin, name and
- * version, so the wizard pre-selects it. Dismissal is per-version.
+ * Inert on GINFORM-operated instances (no version var): kept so the header
+ * layout is stable if a version is ever stamped.
  */
 function UpdateBanner(): React.ReactNode {
   const config = useInstanceConfig();
   const latest = useLatestVersion();
-  const dismissKey = `traks-update-dismissed-${latest ?? ''}`;
+  const dismissKey = `ginform-update-dismissed-${latest ?? ''}`;
   const [dismissed, setDismissed] = useState(false);
   useEffect(() => {
     if (latest) setDismissed(localStorage.getItem(dismissKey) === '1');
@@ -271,10 +267,10 @@ function UpdateBanner(): React.ReactNode {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4">
       <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#E6E4DE] bg-white px-4 py-3">
-        <p className="flex items-center gap-2.5 text-[13px] text-[#3D3B4F]">
-          <ArrowUpCircle className="w-4 h-4 shrink-0 text-[#3D3B4F]" />
+        <p className="flex items-center gap-2.5 text-[13px] text-[#021D42]">
+          <ArrowUpCircle className="w-4 h-4 shrink-0 text-[#021D42]" />
           <span>
-            <span className="font-semibold">Traks {latest} is available</span>
+            <span className="font-semibold">A newer version is available</span>
             <span className="text-[#9B9590]"> (you&rsquo;re running {config.version})</span>
           </span>
         </p>
@@ -283,7 +279,7 @@ function UpdateBanner(): React.ReactNode {
             href={updateUrl(config)}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-[#3D3B4F] px-4 py-1.5 text-[12px] font-semibold text-white hover:bg-[#2C2B3B] transition-colors"
+            className="rounded-full bg-[#021D42] px-4 py-1.5 text-[12px] font-semibold text-white hover:bg-[#2C2B3B] transition-colors"
           >
             Update
           </a>
@@ -293,7 +289,7 @@ function UpdateBanner(): React.ReactNode {
               setDismissed(true);
             }}
             aria-label="Dismiss update notice"
-            className="w-7 h-7 flex items-center justify-center rounded-full text-[#9B9590] hover:text-[#3D3B4F] hover:bg-muted transition-colors"
+            className="w-7 h-7 flex items-center justify-center rounded-full text-[#9B9590] hover:text-[#021D42] hover:bg-muted transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -319,7 +315,7 @@ function VersionPill(): React.ReactNode {
         href={updateUrl(config)}
         target="_blank"
         rel="noopener noreferrer"
-        title={`Traks ${latest} is available (you're running ${config.version})`}
+        title={`A newer version is available (you're running ${config.version})`}
         className="flex h-8 items-center gap-1.5 rounded-full bg-mint px-2 text-[11.5px] font-bold text-[#123326] transition-all hover:-translate-y-px sm:px-3"
       >
         <ArrowUpCircle className="h-3.5 w-3.5" strokeWidth={2.2} />
@@ -332,7 +328,7 @@ function VersionPill(): React.ReactNode {
   }
   return (
     <span
-      title={updateAvailable ? `Traks ${latest} is available` : 'Up to date'}
+      title={updateAvailable ? 'A newer version is available' : 'Up to date'}
       className="hidden sm:flex h-8 items-center rounded-full border border-[#E6E4DE] bg-white px-3 font-mono text-[11px] text-[#9B9590]"
     >
       v{config.version}
@@ -349,7 +345,7 @@ function ContactButton(): React.ReactNode {
         onClick={() => setOpen(true)}
         aria-label="Contact us"
         title="Contact us"
-        className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full border border-transparent text-[#6E6C7C] transition-colors hover:border-[#E6E4DE] hover:bg-[#F2F1ED] hover:text-[#3D3B4F] cursor-pointer"
+        className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full border border-transparent text-[#6E6C7C] transition-colors hover:border-[#E6E4DE] hover:bg-[#F2F1ED] hover:text-[#021D42] cursor-pointer"
       >
         <Mail className="h-[18px] w-[18px]" strokeWidth={1.8} />
       </button>
@@ -361,30 +357,17 @@ function ContactButton(): React.ReactNode {
 function UserMenu(): React.ReactNode {
   const { data: session } = authClient.useSession();
   const config = useInstanceConfig();
-  const queryClient = useQueryClient();
   const [checking, setChecking] = useState(false);
   const [checkNote, setCheckNote] = useState<string | null>(null);
 
-  /** Force-refresh past every cache layer: the react-query staleTime, the
-   *  browser cache, and traks.dev's 5-minute edge cache (bust param). */
+  /** GINFORM operates this instance; there is no vendor release feed. */
   const checkForUpdates = async (): Promise<void> => {
     setChecking(true);
-    setCheckNote(null);
-    try {
-      const res = await fetch(`https://traks.dev/api/deploy/latest-version?bust=${Date.now()}`);
-      const body = (await res.json()) as { data?: { version?: string } };
-      const version = body.data?.version;
-      if (version) {
-        queryClient.setQueryData(['latest-version'], version);
-        setCheckNote(version === config?.version ? 'Up to date' : `v${version} available`);
-      } else {
-        setCheckNote('Check failed');
-      }
-    } catch {
-      setCheckNote('Check failed');
-    }
-    setChecking(false);
-    setTimeout(() => setCheckNote(null), 4000);
+    setCheckNote('Managed by GINFORM');
+    setTimeout(() => {
+      setCheckNote(null);
+      setChecking(false);
+    }, 3000);
   };
 
   const email: string | undefined = session?.user?.email;
@@ -411,7 +394,7 @@ function UserMenu(): React.ReactNode {
             <div className="w-7 h-7 rounded-full bg-muted flex items-center justify-center">
               <User className="w-4 h-4 text-foreground" />
             </div>
-            <span className="hidden sm:block text-sm font-medium text-[#3D3B4F] max-w-[100px] truncate">
+            <span className="hidden sm:block text-sm font-medium text-[#021D42] max-w-[100px] truncate">
               {displayName}
             </span>
             <ChevronDown className="hidden sm:block w-3.5 h-3.5 text-[#9B9590]" />
@@ -423,7 +406,7 @@ function UserMenu(): React.ReactNode {
           className="w-56 rounded-2xl bg-white border-none shadow-float"
         >
           <DropdownMenuLabel className="px-4 py-3 bg-muted -mx-1 -mt-1 rounded-t-xl">
-            <p className="text-sm font-semibold text-[#3D3B4F] truncate">{displayName}</p>
+            <p className="text-sm font-semibold text-[#021D42] truncate">{displayName}</p>
             <p className="text-xs text-[#9B9590] font-normal truncate">{email}</p>
           </DropdownMenuLabel>
 
@@ -431,9 +414,9 @@ function UserMenu(): React.ReactNode {
 
           {/* Everyday actions first, then instance-level ones, sign-out last. */}
           <DropdownMenuItem asChild className="flex items-center gap-3 px-4 py-2.5 cursor-pointer">
-            <a href="https://traks.dev" target="_blank" rel="noopener noreferrer">
+            <a href="https://ginform.app" target="_blank" rel="noopener noreferrer">
               <Globe className="w-4 h-4 text-[#9B9590]" />
-              <span className="flex-1">traks.dev</span>
+              <span className="flex-1">ginform.app</span>
               <ExternalLink className="w-3.5 h-3.5 text-[#B5B0AA]" />
             </a>
           </DropdownMenuItem>
@@ -457,7 +440,7 @@ function UserMenu(): React.ReactNode {
                   void checkForUpdates();
                 }}
                 disabled={checking}
-                className="flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-left text-sm text-[#3D3B4F] hover:bg-muted transition-colors disabled:opacity-60"
+                className="flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-left text-sm text-[#021D42] hover:bg-muted transition-colors disabled:opacity-60"
               >
                 <RefreshCw className={`w-4 h-4 text-[#9B9590] ${checking ? 'animate-spin' : ''}`} />
                 {checkNote ?? 'Check for updates'}
@@ -490,8 +473,8 @@ function UserMenu(): React.ReactNode {
   );
 }
 
-const CONTACT_EMAIL = 'hello@traks.dev';
-const ISSUES_URL = 'https://github.com/shivamanupadi/traks/issues';
+const CONTACT_EMAIL = 'support@ginform.app';
+const ISSUES_URL = 'https://ginform.app';
 
 /**
  * How to reach us, shown in place rather than handing off to a mail client
@@ -509,7 +492,7 @@ function ContactDialog({
   const config = useInstanceConfig();
   const [copied, setCopied] = useState<'email' | 'details' | null>(null);
   const details = [
-    config?.version && `Traks v${config.version}`,
+    config?.version && `GINFORM Analytics v${config.version}`,
     config?.instanceName && `instance ${config.instanceName}`,
   ]
     .filter(Boolean)
@@ -538,10 +521,10 @@ function ContactDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent onClose={() => onOpenChange(false)} className="max-w-md">
         <DialogHeader>
-          <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-[13px] bg-[#28E99F]/20">
+          <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-[13px] bg-[#3F9D4F]/20">
             <img src="/logo.svg" alt="" className="h-6 w-6" />
           </div>
-          <DialogTitle>Contact the Traks team</DialogTitle>
+          <DialogTitle>Contact GINFORM</DialogTitle>
           <DialogDescription>
             Questions, ideas, something broken? Write to us and we&rsquo;ll get back to you.
           </DialogDescription>
@@ -554,14 +537,14 @@ function ContactDialog({
               </p>
               <p
                 id="contact-email"
-                className="select-all truncate text-[14px] font-semibold text-[#3D3B4F]"
+                className="select-all truncate text-[14px] font-semibold text-[#021D42]"
               >
                 {CONTACT_EMAIL}
               </p>
             </div>
             <button
               onClick={() => copy(CONTACT_EMAIL, 'email', 'contact-email')}
-              className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#3D3B4F] shadow-[0_0_0_1px_#E6E4DE] hover:bg-[#F9F8F6] transition-colors cursor-pointer"
+              className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#021D42] shadow-[0_0_0_1px_#E6E4DE] hover:bg-[#F9F8F6] transition-colors cursor-pointer"
             >
               {copied === 'email' ? (
                 <>
@@ -584,13 +567,13 @@ function ContactDialog({
             className="flex items-center justify-between gap-3 rounded-[14px] border border-[#E6E4DE] px-4 py-3 hover:bg-[#F9F8F6] transition-colors"
           >
             <span className="flex min-w-0 items-center gap-3">
-              <Github className="h-4 w-4 shrink-0 text-[#3D3B4F]" strokeWidth={1.8} />
+              <Globe className="h-4 w-4 shrink-0 text-[#021D42]" strokeWidth={1.8} />
               <span className="min-w-0">
-                <span className="block text-[13px] font-semibold text-[#3D3B4F]">
-                  Report a bug or request a feature
+                <span className="block text-[13px] font-semibold text-[#021D42]">
+                  GINFORM platform
                 </span>
                 <span className="block truncate text-[12px] text-[#9B9590]">
-                  Open an issue on GitHub
+                  ginform.app
                 </span>
               </span>
             </span>
@@ -607,7 +590,7 @@ function ContactDialog({
               </p>
               <button
                 onClick={() => copy(details, 'details', 'contact-details')}
-                className="shrink-0 text-[12px] font-semibold text-[#6E6C7C] hover:text-[#3D3B4F] transition-colors cursor-pointer"
+                className="shrink-0 text-[12px] font-semibold text-[#6E6C7C] hover:text-[#021D42] transition-colors cursor-pointer"
               >
                 {copied === 'details' ? 'Copied' : 'Copy'}
               </button>
@@ -626,9 +609,8 @@ function ContactDialog({
 
 /**
  * What "destroy" means, before anyone leaves for the wizard. The wizard on
- * traks.dev does the actual teardown and asks for the instance name to be
- * typed; this is the plain-language briefing so nobody arrives there
- * surprised. Opens the wizard in a new tab with this instance pre-filled.
+ * Teardown is performed by the GINFORM platform team. This dialog exists only
+ * as a plain-language briefing; the action itself is not offered to tenants.
  */
 function DestroyDialog({
   open,
@@ -662,7 +644,7 @@ function DestroyDialog({
             )}
           </DialogTitle>
           <DialogDescription>
-            Everything Traks created in your Cloudflare account is removed. There is no undo.
+            Everything GINFORM Analytics created in this Cloudflare account is removed. There is no undo.
           </DialogDescription>
         </DialogHeader>
         <DialogBody className="flex flex-col gap-3">
@@ -674,7 +656,7 @@ function DestroyDialog({
               {removed.map(item => (
                 <li key={item.label} className="flex items-baseline gap-2.5 text-[13px]">
                   <span aria-hidden className="h-1 w-1 shrink-0 rounded-full bg-[#B5B0AA]" />
-                  <span className="font-medium text-[#3D3B4F]">{item.label}</span>
+                  <span className="font-medium text-[#021D42]">{item.label}</span>
                   <span className="text-[#9B9590]">{item.detail}</span>
                 </li>
               ))}
@@ -685,7 +667,7 @@ function DestroyDialog({
             one it stays in your account and keeps costing R2 storage.
           </div>
           <p className="text-[12px] leading-relaxed text-[#9B9590]">
-            Nothing is deleted yet. The wizard on traks.dev asks you to type the instance name
+            Nothing is deleted yet. The GINFORM platform team asks you to confirm the instance name
             before it removes anything.
           </p>
         </DialogBody>
@@ -704,7 +686,7 @@ function DestroyDialog({
             }}
             className="bg-coral hover:bg-[#d06a4f] text-white shadow-none text-[13px] px-5 cursor-pointer"
           >
-            Continue on traks.dev
+            Close
             <ExternalLink className="h-3.5 w-3.5" />
           </Button>
         </DialogFooter>

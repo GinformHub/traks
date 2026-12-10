@@ -189,7 +189,7 @@ export function AddSiteWizard({
                 </DialogTitle>
                 <DialogDescription>
                   Your site was created. Analytics for{' '}
-                  <span className="font-semibold text-[#3D3B4F]">{createdSite?.domain}</span> starts
+                  <span className="font-semibold text-[#021D42]">{createdSite?.domain}</span> starts
                   as soon as the snippet below is installed.
                 </DialogDescription>
               </motion.div>
@@ -209,7 +209,7 @@ export function AddSiteWizard({
                 className="space-y-5"
               >
                 <div>
-                  <label className="mb-2 block text-[13px] font-medium text-[#3D3B4F]">
+                  <label className="mb-2 block text-[13px] font-medium text-[#021D42]">
                     Site Name
                   </label>
                   <Input
@@ -225,7 +225,7 @@ export function AddSiteWizard({
                   <FieldError message={touched.name ? nameError : null} />
                 </div>
                 <div>
-                  <label className="mb-2 block text-[13px] font-medium text-[#3D3B4F]">
+                  <label className="mb-2 block text-[13px] font-medium text-[#021D42]">
                     Domain
                   </label>
                   <Input
@@ -268,7 +268,7 @@ export function AddSiteWizard({
                   <code className="rounded bg-muted px-1.5 py-0.5 text-[12px] font-medium">
                     &lt;head&gt;
                   </code>{' '}
-                  of <span className="font-semibold text-[#3D3B4F]">{createdSite?.domain}</span>:
+                  of <span className="font-semibold text-[#021D42]">{createdSite?.domain}</span>:
                 </p>
                 {/* Snippet card */}
                 <div className="relative rounded-xl border border-[#e6e5ea] bg-[#F9F8F6] overflow-hidden">
@@ -293,7 +293,7 @@ export function AddSiteWizard({
                       )}
                     </button>
                   </div>
-                  <pre className="text-[12px] leading-relaxed text-[#3D3B4F] font-mono whitespace-pre-wrap break-all select-all px-4 py-3.5">
+                  <pre className="text-[12px] leading-relaxed text-[#021D42] font-mono whitespace-pre-wrap break-all select-all px-4 py-3.5">
                     {snippet}
                   </pre>
                 </div>

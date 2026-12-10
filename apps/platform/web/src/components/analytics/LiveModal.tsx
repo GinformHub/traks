@@ -99,7 +99,7 @@ function LiveModalBody({
               )}
             />
           </span>
-          <h2 className="text-[15px] font-bold tracking-[-0.01em] text-[#3D3B4F]">Live</h2>
+          <h2 className="text-[15px] font-bold tracking-[-0.01em] text-[#021D42]">Live</h2>
           {domain && (
             <span className="truncate text-[12.5px] text-[#9B9590] max-sm:hidden">{domain}</span>
           )}
@@ -107,7 +107,7 @@ function LiveModalBody({
           {count === null ? (
             <span className="h-5 w-10 animate-pulse rounded bg-muted" />
           ) : (
-            <span className="text-[18px] font-bold leading-none tracking-[-0.02em] tabular-nums text-[#3D3B4F]">
+            <span className="text-[18px] font-bold leading-none tracking-[-0.02em] tabular-nums text-[#021D42]">
               {formatNumber(count)}
             </span>
           )}
@@ -151,7 +151,7 @@ function LiveModalBody({
           className={cn(
             'ml-auto inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold transition-colors',
             hasFilters
-              ? 'bg-[#3D3B4F] text-white hover:bg-[#2C2B3B]'
+              ? 'bg-[#021D42] text-white hover:bg-[#2C2B3B]'
               : 'cursor-default border border-[#E6E4DE] text-[#B5B0AA]'
           )}
         >

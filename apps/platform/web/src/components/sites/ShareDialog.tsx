@@ -45,9 +45,9 @@ function Switch({
       onClick={() => onChange(!checked)}
       className={cn(
         'relative inline-flex h-[22px] w-[38px] shrink-0 items-center rounded-full transition-colors cursor-pointer',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D3B4F]/30',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#021D42]/30',
         'disabled:cursor-default disabled:opacity-50',
-        checked ? 'bg-[#28E99F]' : 'bg-[#E6E4DE]'
+        checked ? 'bg-[#3F9D4F]' : 'bg-[#E6E4DE]'
       )}
     >
       <span
@@ -72,7 +72,7 @@ function SectionRow({
   return (
     <div className="flex items-center justify-between gap-4 py-2.5">
       <div className="min-w-0">
-        <p className="text-[13px] font-semibold text-[#3D3B4F]">{title}</p>
+        <p className="text-[13px] font-semibold text-[#021D42]">{title}</p>
         <p className="text-[12px] text-[#9B9590]">{detail}</p>
       </div>
       {control}
@@ -149,7 +149,7 @@ export function ShareDialog({
           <div
             className={cn(
               'mb-3 flex h-10 w-10 items-center justify-center rounded-xl',
-              sharing.public ? 'bg-[#28E99F]/20 text-[#3D3B4F]' : 'bg-[#F2F1ED] text-[#6E6C7C]'
+              sharing.public ? 'bg-[#3F9D4F]/20 text-[#021D42]' : 'bg-[#F2F1ED] text-[#6E6C7C]'
             )}
           >
             {sharing.public ? (
@@ -168,7 +168,7 @@ export function ShareDialog({
         <DialogBody className="flex flex-col gap-4">
           <div className="flex items-center justify-between gap-4 rounded-[14px] bg-[#F2F1ED] px-4 py-3">
             <div className="min-w-0">
-              <p className="text-[13.5px] font-semibold text-[#3D3B4F]">Public dashboard</p>
+              <p className="text-[13.5px] font-semibold text-[#021D42]">Public dashboard</p>
               <p className="text-[12px] text-[#9B9590]">
                 {sharing.public
                   ? 'On - anyone with the link can view it.'
@@ -186,13 +186,13 @@ export function ShareDialog({
             <div className="flex items-center gap-2">
               <code
                 id="share-url"
-                className="min-w-0 flex-1 select-all truncate rounded-[12px] border border-[#E6E4DE] px-3.5 py-2.5 font-mono text-[12px] text-[#3D3B4F]"
+                className="min-w-0 flex-1 select-all truncate rounded-[12px] border border-[#E6E4DE] px-3.5 py-2.5 font-mono text-[12px] text-[#021D42]"
               >
                 {shareUrl}
               </code>
               <button
                 onClick={copy}
-                className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#E6E4DE] px-3 text-[12px] font-semibold text-[#3D3B4F] hover:bg-[#F2F1ED] transition-colors cursor-pointer"
+                className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#E6E4DE] px-3 text-[12px] font-semibold text-[#021D42] hover:bg-[#F2F1ED] transition-colors cursor-pointer"
               >
                 {copied ? (
                   <Check className="h-3.5 w-3.5 text-[#1FC285]" />
@@ -206,7 +206,7 @@ export function ShareDialog({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open the public dashboard"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E6E4DE] text-[#6E6C7C] hover:bg-[#F2F1ED] hover:text-[#3D3B4F] transition-colors"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E6E4DE] text-[#6E6C7C] hover:bg-[#F2F1ED] hover:text-[#021D42] transition-colors"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>

@@ -184,7 +184,7 @@ export function PeriodPicker({
         <DropdownMenu>
           <DropdownMenuTrigger
             aria-label="Period"
-            className="flex h-[36px] items-center gap-2 rounded-[10px] bg-[#F2F1ED] pl-2.5 pr-3 text-[12.5px] font-semibold text-[#3D3B4F] cursor-pointer"
+            className="flex h-[36px] items-center gap-2 rounded-[10px] bg-[#F2F1ED] pl-2.5 pr-3 text-[12.5px] font-semibold text-[#021D42] cursor-pointer"
           >
             <Sticker name="calendar" className="h-[18px] w-[18px] max-[359px]:hidden" />
             <span className="whitespace-nowrap">{shortLabel}</span>
@@ -201,24 +201,24 @@ export function PeriodPicker({
                 key={option.value}
                 onClick={() => onChange(option.value)}
                 className={cn(
-                  'justify-between rounded-[10px] px-3 py-2.5 text-[13.5px] text-[#3D3B4F]',
+                  'justify-between rounded-[10px] px-3 py-2.5 text-[13.5px] text-[#021D42]',
                   value === option.value && 'bg-[#F2F1ED] font-semibold'
                 )}
               >
                 {PERIOD_NAMES[option.value]}
-                {value === option.value && <Check className="h-4 w-4 text-[#3D3B4F]" />}
+                {value === option.value && <Check className="h-4 w-4 text-[#021D42]" />}
               </DropdownMenuItem>
             ))}
             {allowCustom && (
               <DropdownMenuItem
                 onClick={() => setCustomOpen('dialog')}
                 className={cn(
-                  'justify-between rounded-[10px] px-3 py-2.5 text-[13.5px] text-[#3D3B4F]',
+                  'justify-between rounded-[10px] px-3 py-2.5 text-[13.5px] text-[#021D42]',
                   isCustom && 'bg-[#F2F1ED] font-semibold'
                 )}
               >
                 Custom range…
-                {isCustom && <Check className="h-4 w-4 text-[#3D3B4F]" />}
+                {isCustom && <Check className="h-4 w-4 text-[#021D42]" />}
               </DropdownMenuItem>
             )}
           </DropdownMenuContent>
@@ -229,7 +229,7 @@ export function PeriodPicker({
           {thumb && (
             <span
               aria-hidden
-              className="absolute bottom-[3px] top-[3px] rounded-full bg-[#3D3B4F] transition-[left,width] duration-300 ease-[cubic-bezier(.3,.7,.2,1)] motion-reduce:transition-none"
+              className="absolute bottom-[3px] top-[3px] rounded-full bg-[#021D42] transition-[left,width] duration-300 ease-[cubic-bezier(.3,.7,.2,1)] motion-reduce:transition-none"
               style={{ left: thumb.left, width: thumb.width }}
             />
           )}
@@ -245,7 +245,7 @@ export function PeriodPicker({
                 'relative z-[1] rounded-full px-[11px] py-1.5 text-[12.5px] transition-colors cursor-pointer',
                 value === option.value
                   ? 'font-semibold text-white'
-                  : 'font-medium text-[#6E6C7C] hover:text-[#3D3B4F]'
+                  : 'font-medium text-[#6E6C7C] hover:text-[#021D42]'
               )}
             >
               {option.label}

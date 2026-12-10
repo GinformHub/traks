@@ -15,14 +15,14 @@ export const Route = createLazyFileRoute('/portal/sites')({
 });
 
 const TILE_COLORS = [
-  { deep: '#3D3B4F', pastel: '#C9C8D4' },
+  { deep: '#021D42', pastel: '#C9C8D4' },
   { deep: '#6b8ead', pastel: '#b8cbd9' },
   { deep: '#e07a5f', pastel: '#f2b5a4' },
 ];
 const PAGE_SIZE = 6;
 // The batch stats endpoint caps a request at 100 sites.
 const MAX_BATCH_SITES = 100;
-const SORT_STORAGE_KEY = 'traks.sites.sort';
+const SORT_STORAGE_KEY = 'ginform-analytics.sites.sort';
 
 function storedSort(): SiteSort {
   try {
@@ -156,7 +156,7 @@ function SitesPage(): ReactElement {
           search taking the slack and Refresh shrinking to its icon. */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-4 sm:mb-8">
         <div>
-          <h1 className="text-[26px] font-bold text-[#3D3B4F] tracking-[-0.02em]">Your Sites</h1>
+          <h1 className="text-[26px] font-bold text-[#021D42] tracking-[-0.02em]">Your Sites</h1>
           <p className="mt-1 text-[14px] text-[#9B9590]">
             {workspace ? `Sites in ${workspace.name}` : 'Select a site to view its analytics'}
           </p>
@@ -177,7 +177,7 @@ function SitesPage(): ReactElement {
               {search && (
                 <button
                   onClick={() => handleSearchChange('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#B5B0AA] hover:text-[#3D3B4F] transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#B5B0AA] hover:text-[#021D42] transition-colors"
                 >
                   <X className="w-4 h-4" strokeWidth={1.8} />
                 </button>
@@ -228,14 +228,14 @@ function SitesPage(): ReactElement {
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-muted">
             <Globe className="h-8 w-8 text-[#9B9590]" />
           </div>
-          <p className="text-[17px] font-semibold text-[#3D3B4F]">Couldn&rsquo;t load your sites</p>
+          <p className="text-[17px] font-semibold text-[#021D42]">Couldn&rsquo;t load your sites</p>
           <p className="mx-auto mt-2 max-w-sm text-[14px] text-[#9B9590]">
             Your sites are safe; this instance just couldn&rsquo;t be reached. Check your connection
             and try again.
           </p>
           <button
             onClick={() => void refetch()}
-            className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#3D3B4F] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2C2B3B]"
+            className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#021D42] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2C2B3B]"
           >
             Try again
           </button>
@@ -245,7 +245,7 @@ function SitesPage(): ReactElement {
           <div className="mx-auto w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mb-4">
             <Globe className="h-8 w-8 text-foreground" />
           </div>
-          <p className="text-[17px] font-semibold text-[#3D3B4F]">No sites yet</p>
+          <p className="text-[17px] font-semibold text-[#021D42]">No sites yet</p>
           <p className="mt-2 text-[14px] text-[#9B9590] max-w-sm mx-auto">
             {isWorkspaceOwner
               ? 'Add your first website to start tracking visitors, pageviews, and more'
@@ -261,7 +261,7 @@ function SitesPage(): ReactElement {
       ) : filteredSites.length === 0 ? (
         <div className="rounded-[20px] bg-white px-8 py-12 text-center shadow-float">
           <Search className="mx-auto h-8 w-8 text-[#B5B0AA] mb-3" strokeWidth={1.5} />
-          <p className="text-[15px] font-medium text-[#3D3B4F]">
+          <p className="text-[15px] font-medium text-[#021D42]">
             No sites match &quot;{search}&quot;
           </p>
           <p className="mt-1 text-[13px] text-[#9B9590]">Try a different search term</p>

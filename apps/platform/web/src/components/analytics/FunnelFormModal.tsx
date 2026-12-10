@@ -65,10 +65,10 @@ function StepTypeToggle({
             key={t}
             className={cn(
               'cursor-pointer rounded-[8px] px-2 py-1 text-center text-[11.5px] font-semibold transition-colors',
-              'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#3D3B4F]/30',
+              'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#021D42]/30',
               on
-                ? 'bg-white text-[#3D3B4F] shadow-[0_0_0_1px_#E6E4DE]'
-                : 'text-[#6E6C7C] hover:text-[#3D3B4F]'
+                ? 'bg-white text-[#021D42] shadow-[0_0_0_1px_#E6E4DE]'
+                : 'text-[#6E6C7C] hover:text-[#021D42]'
             )}
           >
             <input
@@ -98,12 +98,12 @@ function funnelPreview(steps: FunnelStep[]): ReactNode | null {
         <span key={i}>
           {i > 0 && <span className="text-[#B5B0AA]"> → </span>}
           {s.type === 'page' ? 'visit ' : 'fire '}
-          <b className="font-semibold text-[#3D3B4F]">{s.target.trim()}</b>
+          <b className="font-semibold text-[#021D42]">{s.target.trim()}</b>
           {s.type === 'event' && s.propKey?.trim() && s.propValue?.trim() && (
             <>
               {' '}
               with{' '}
-              <b className="font-semibold text-[#3D3B4F]">
+              <b className="font-semibold text-[#021D42]">
                 {s.propKey.trim()} = {s.propValue.trim()}
               </b>
             </>
@@ -429,7 +429,7 @@ export function FunnelFormModal({
                               onChange={e => setStep(i, { target: e.target.value })}
                               onBlur={e => touchTarget(i, e.currentTarget.value)}
                               onKeyDown={onEnter}
-                              className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-[13px] text-[#3D3B4F] outline-none placeholder:text-[#B5B0AA]"
+                              className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-[13px] text-[#021D42] outline-none placeholder:text-[#B5B0AA]"
                             />
                           </div>
                         ) : (
@@ -475,7 +475,7 @@ export function FunnelFormModal({
                                       return next;
                                     });
                                   }}
-                                  className="font-medium text-[#9B9590] hover:text-[#3D3B4F] transition-colors cursor-pointer"
+                                  className="font-medium text-[#9B9590] hover:text-[#021D42] transition-colors cursor-pointer"
                                 >
                                   Remove
                                 </button>
@@ -517,7 +517,7 @@ export function FunnelFormModal({
                             <button
                               type="button"
                               onClick={() => setFilter(i, true)}
-                              className="mt-1 text-[11.5px] font-semibold text-[#6E6C7C] hover:text-[#3D3B4F] transition-colors cursor-pointer"
+                              className="mt-1 text-[11.5px] font-semibold text-[#6E6C7C] hover:text-[#021D42] transition-colors cursor-pointer"
                             >
                               + Only when a property matches
                             </button>
@@ -537,7 +537,7 @@ export function FunnelFormModal({
                 <button
                   type="button"
                   onClick={addStep}
-                  className="mt-2.5 flex items-center gap-1.5 rounded-full bg-[#F2F1ED] px-3 py-1.5 text-[12px] font-semibold text-[#3D3B4F] hover:bg-[#E6E4DE] transition-colors cursor-pointer"
+                  className="mt-2.5 flex items-center gap-1.5 rounded-full bg-[#F2F1ED] px-3 py-1.5 text-[12px] font-semibold text-[#021D42] hover:bg-[#E6E4DE] transition-colors cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add step
@@ -551,7 +551,7 @@ export function FunnelFormModal({
               <span
                 className={cn(
                   'mt-[7px] h-2 w-2 shrink-0 rounded-full',
-                  preview ? 'bg-[#28E99F]' : 'bg-[#E6E4DE]'
+                  preview ? 'bg-[#3F9D4F]' : 'bg-[#E6E4DE]'
                 )}
               />
               <span className={cn(!preview && 'text-[#B5B0AA]')}>{preview ?? readbackHint}</span>
@@ -571,7 +571,7 @@ export function FunnelFormModal({
           <Button
             onClick={submit}
             isLoading={saveFunnel.isPending}
-            className="bg-[#3D3B4F] hover:bg-[#2C2B3B] text-white shadow-none text-[13px] px-5 cursor-pointer"
+            className="bg-[#021D42] hover:bg-[#2C2B3B] text-white shadow-none text-[13px] px-5 cursor-pointer"
           >
             {editing ? (
               <>

@@ -83,7 +83,7 @@ export function FilterChips({
       {chips.map(chip => (
         <span
           key={chip.id}
-          className="flex items-center gap-1.5 rounded-full bg-muted py-1 pl-3 pr-1.5 text-[12px] text-[#3D3B4F]"
+          className="flex items-center gap-1.5 rounded-full bg-muted py-1 pl-3 pr-1.5 text-[12px] text-[#021D42]"
         >
           <span className="text-[#9B9590]">{chip.label}</span>
           <span className="max-w-[180px] truncate font-medium">{chip.value}</span>
@@ -99,7 +99,7 @@ export function FilterChips({
       {(alwaysShowClear || chips.length > 1) && (
         <button
           onClick={onClear}
-          className="text-[12px] text-[#9B9590] hover:text-[#3D3B4F] transition-colors cursor-pointer"
+          className="text-[12px] text-[#9B9590] hover:text-[#021D42] transition-colors cursor-pointer"
         >
           {clearLabel}
         </button>

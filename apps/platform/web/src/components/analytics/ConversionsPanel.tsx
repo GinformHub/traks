@@ -65,12 +65,12 @@ export function ConversionsPanel({
   return (
     <div className={cn('rounded-[20px] bg-white p-5 shadow-float sm:p-6', className)}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
-        <h3 className="text-[15px] font-bold tracking-[-0.01em] text-[#3D3B4F]">
+        <h3 className="text-[15px] font-bold tracking-[-0.01em] text-[#021D42]">
           Conversions by source
         </h3>
         <div className="flex max-w-full flex-wrap items-center gap-2">
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex max-w-[16rem] items-center gap-1.5 rounded-full border border-[#E6E4DE] py-1 pl-3 pr-2 text-[12.5px] font-semibold text-[#3D3B4F] hover:bg-[#F2F1ED] transition-colors cursor-pointer">
+            <DropdownMenuTrigger className="flex max-w-[16rem] items-center gap-1.5 rounded-full border border-[#E6E4DE] py-1 pl-3 pr-2 text-[12.5px] font-semibold text-[#021D42] hover:bg-[#F2F1ED] transition-colors cursor-pointer">
               <span className="truncate">{goal ? goal.name : 'Any goal'}</span>
               <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#9B9590]" />
             </DropdownMenuTrigger>
@@ -92,10 +92,10 @@ export function ConversionsPanel({
                       on && 'bg-[#F2F1ED]'
                     )}
                   >
-                    <span className="min-w-0 flex-1 truncate text-[12.5px] text-[#3D3B4F]">
+                    <span className="min-w-0 flex-1 truncate text-[12.5px] text-[#021D42]">
                       {g.name}
                     </span>
-                    {on && <Check className="h-3.5 w-3.5 shrink-0 text-[#3D3B4F]" />}
+                    {on && <Check className="h-3.5 w-3.5 shrink-0 text-[#021D42]" />}
                   </DropdownMenuItem>
                 );
               })}
@@ -146,7 +146,7 @@ export function ConversionsPanel({
               key={row.name}
               className={cn(
                 COLS,
-                'h-9 items-center border-t border-[#F2F1ED] px-2.5 text-[13px] text-[#3D3B4F]'
+                'h-9 items-center border-t border-[#F2F1ED] px-2.5 text-[13px] text-[#021D42]'
               )}
             >
               <span className="truncate" title={row.name}>
@@ -162,7 +162,7 @@ export function ConversionsPanel({
                 <span className="font-semibold tabular-nums sm:w-12">{row.conversionRate}%</span>
                 <span className="h-1 flex-1 overflow-hidden rounded-full bg-[#E6E4DE] max-sm:hidden">
                   <span
-                    className="block h-full rounded-full bg-[#3D3B4F]"
+                    className="block h-full rounded-full bg-[#021D42]"
                     style={{ width: `${Math.min(row.conversionRate, 100)}%` }}
                   />
                 </span>

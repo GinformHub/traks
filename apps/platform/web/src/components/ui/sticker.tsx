@@ -24,7 +24,7 @@ const S = {
   strokeLinejoin: 'round',
 } as const;
 
-const MINT = '#28E99F';
+const MINT = '#3F9D4F';
 const MINT_TINT = '#CFF7E5';
 const CORAL_TINT = '#F6D5CC';
 const WARM = '#EDEBE6';
@@ -98,7 +98,7 @@ export function Sticker({
     <svg
       viewBox="0 0 48 48"
       aria-hidden="true"
-      className={cn('shrink-0 overflow-visible text-[#3D3B4F]', className)}
+      className={cn('shrink-0 overflow-visible text-[#021D42]', className)}
     >
       {ART[name]}
     </svg>

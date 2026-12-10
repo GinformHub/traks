@@ -25,8 +25,8 @@ interface TimeseriesChartProps {
 
 /* All metrics share the same treatment: ink stroke over a whisper of fill -
  * the metric rail above carries the "which metric" signal. */
-const STROKE = '#3D3B4F';
-const WASH = '#3D3B4F';
+const STROKE = '#021D42';
+const WASH = '#021D42';
 
 /**
  * Bucket keys are pre-computed at ingest in the *site's* IANA timezone
@@ -197,7 +197,7 @@ export function TimeseriesChart({
           <YAxis stroke="#B5B0AA" fontSize={11.5} tickLine={false} axisLine={false} width={40} />
           <Tooltip
             contentStyle={{
-              backgroundColor: '#3D3B4F',
+              backgroundColor: '#021D42',
               border: 'none',
               borderRadius: '10px',
               fontSize: '12px',
@@ -206,7 +206,7 @@ export function TimeseriesChart({
             }}
             labelStyle={{ color: '#C9C3BC', marginBottom: 2 }}
             itemStyle={{ color: '#F9F8F6', fontWeight: 700 }}
-            cursor={{ stroke: '#3D3B4F', strokeOpacity: 0.35, strokeDasharray: '3 3' }}
+            cursor={{ stroke: '#021D42', strokeOpacity: 0.35, strokeDasharray: '3 3' }}
             labelFormatter={formatTooltip}
           />
           <Area
@@ -237,7 +237,7 @@ export function TimeseriesChart({
 
   return (
     <div className="rounded-[20px] bg-white p-6 shadow-float">
-      <h3 className="mb-4 text-[15px] font-bold tracking-[-0.01em] text-[#3D3B4F]">
+      <h3 className="mb-4 text-[15px] font-bold tracking-[-0.01em] text-[#021D42]">
         {metric === 'visitors' ? 'Visitors' : metric === 'pageviews' ? 'Pageviews' : 'Sessions'}
       </h3>
       {chart}

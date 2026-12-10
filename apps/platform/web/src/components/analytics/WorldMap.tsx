@@ -96,18 +96,18 @@ export function WorldMap({ locations, onSelect, className }: WorldMapProps): Rea
             onMouseLeave={() => setHover(null)}
             onClick={onSelect ? () => onSelect(m.loc) : undefined}
           >
-            <circle cx={m.x} cy={m.y} r={m.r + 7} fill="#28E99F" opacity={hover === i ? 0.34 : 0.2}>
+            <circle cx={m.x} cy={m.y} r={m.r + 7} fill="#3F9D4F" opacity={hover === i ? 0.34 : 0.2}>
               <title>
                 {m.loc.city || countryName(m.loc.country)} · {m.loc.visitors}
               </title>
             </circle>
-            <circle cx={m.x} cy={m.y} r={m.r} fill="#28E99F" stroke="#fff" strokeWidth={2} />
+            <circle cx={m.x} cy={m.y} r={m.r} fill="#3F9D4F" stroke="#fff" strokeWidth={2} />
           </g>
         ))}
       </svg>
       {hovered && (
         <div
-          className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-[calc(100%+10px)] whitespace-nowrap rounded-[7px] bg-[#3D3B4F] px-2.5 py-1 text-[12px] font-semibold text-white shadow-float"
+          className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-[calc(100%+10px)] whitespace-nowrap rounded-[7px] bg-[#021D42] px-2.5 py-1 text-[12px] font-semibold text-white shadow-float"
           style={{
             left: `${(hovered.x / w) * 100}%`,
             top: `${(hovered.y / h) * 100}%`,

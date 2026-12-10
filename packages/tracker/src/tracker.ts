@@ -200,19 +200,25 @@
     });
   }
 
-  // Custom event API: window.traks('event_name', { props }, value).
+  // Custom event API: window.ginformAnalytics('event_name', { props }, value).
   // The install snippet ships a stub that queues calls made before this
-  // script executes (window.traks.q) - capture and replay them in order,
+  // script executes (window.ginformAnalytics.q) - capture and replay them in order,
   // so early CTA clicks and hydration-effect events are never lost.
   const pending: IArguments[] =
-    typeof w.traks === 'function' && Array.isArray(w.traks.q) ? w.traks.q : [];
+    typeof w.ginformAnalytics === 'function' && Array.isArray(w.ginformAnalytics.q)
+    ? w.ginformAnalytics.q
+    : [];
   // Queued calls (and the 404 event below) go out before the first pageview,
   // so record a tagged landing now. Skipped while prerendering: page() does
   // it on activation, and a prerender may never be shown.
   if (!(document as Document & { prerendering?: boolean }).prerendering) rememberCampaign();
   // Never throw into the customer's code: a circular props object or a bad
   // queued call must not break their click handler or router.
-  w.traks = function (name: string, props?: Record<string, unknown>, value?: number): void {
+  w.ginformAnalytics = function (
+    name: string,
+    props?: Record<string, unknown>,
+    value?: number
+  ): void {
     try {
       let ep = '';
       if (props && typeof props === 'object') {
@@ -238,7 +244,7 @@
   };
   for (let q = 0; q < pending.length; q++) {
     try {
-      w.traks.apply(null, pending[q]);
+      w.ginformAnalytics.apply(null, pending[q]);
     } catch {
       /* a foreign stub queued something odd - skip it */
     }

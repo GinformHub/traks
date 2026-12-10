@@ -1,0 +1,47 @@
+name = "traks-staging-api"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+[placement]
+mode = "smart"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "traks-staging-db"
+database_id = "6b1188c6-2b05-4389-a06e-9bfb3fca6a98"
+migrations_dir = "src/db/migrations"
+
+[[durable_objects.bindings]]
+name = "LIVE"
+class_name = "SiteLiveStore"
+script_name = "traks-staging-collect"
+
+[[kv_namespaces]]
+binding = "R2SQL_CACHE"
+id = "57f8d4ed1fb448229de89b48f201c35c"
+
+[[analytics_engine_datasets]]
+binding = "METRICS"
+dataset = "traks_staging_api_metrics"
+
+[[ratelimits]]
+name = "AUTH_LIMIT"
+namespace_id = "1004"
+simple = { limit = 20, period = 60 }
+
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+ENVIRONMENT = "production"
+R2_BUCKET_NAME = "traks-staging-events"
+R2_ACCOUNT_ID = "54e7d97ddca181d99880b804de80cb55"
+COLLECT_URL = "https://analytics-staging-collect.ginform.app"
+TRAKS_INSTANCE = "traks-staging"
+
+[assets]
+directory = "../web/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]

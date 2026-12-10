@@ -52,7 +52,7 @@ function rulePreview(
   const t = target.trim();
   if (!t) return null;
   const B = ({ children }: { children: ReactNode }): ReactElement => (
-    <b className="font-semibold text-[#3D3B4F]">{children}</b>
+    <b className="font-semibold text-[#021D42]">{children}</b>
   );
   if (type === 'page') {
     if (t.endsWith('/*')) {
@@ -213,10 +213,10 @@ export function GoalFormModal({
                     key={opt.value}
                     className={cn(
                       'cursor-pointer rounded-[10px] py-1.5 text-center text-[12.5px] font-semibold transition-colors',
-                      'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#3D3B4F]/30',
+                      'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#021D42]/30',
                       on
-                        ? 'bg-white text-[#3D3B4F] shadow-[0_0_0_1px_#E6E4DE]'
-                        : 'text-[#6E6C7C] hover:text-[#3D3B4F]'
+                        ? 'bg-white text-[#021D42] shadow-[0_0_0_1px_#E6E4DE]'
+                        : 'text-[#6E6C7C] hover:text-[#021D42]'
                     )}
                   >
                     <input
@@ -349,7 +349,7 @@ export function GoalFormModal({
                     }}
                     onBlur={e => markTouched(e, 'target')}
                     onKeyDown={onEnter}
-                    className="h-full min-w-0 flex-1 bg-transparent px-3 text-[13px] text-[#3D3B4F] outline-none placeholder:text-[#B5B0AA]"
+                    className="h-full min-w-0 flex-1 bg-transparent px-3 text-[13px] text-[#021D42] outline-none placeholder:text-[#B5B0AA]"
                   />
                 </div>
                 <FieldError message={touched.target ? targetErr : null} />
@@ -368,7 +368,7 @@ export function GoalFormModal({
               <span
                 className={cn(
                   'mt-[6px] h-2 w-2 shrink-0 rounded-full',
-                  preview ? 'bg-[#28E99F]' : 'bg-[#E6E4DE]'
+                  preview ? 'bg-[#3F9D4F]' : 'bg-[#E6E4DE]'
                 )}
               />
               <span className={cn(!preview && 'text-[#B5B0AA]')}>
@@ -393,7 +393,7 @@ export function GoalFormModal({
           <Button
             onClick={submit}
             isLoading={saveGoal.isPending}
-            className="bg-[#3D3B4F] hover:bg-[#2C2B3B] text-white shadow-none text-[13px] px-5 cursor-pointer"
+            className="bg-[#021D42] hover:bg-[#2C2B3B] text-white shadow-none text-[13px] px-5 cursor-pointer"
           >
             {editing ? (
               <>

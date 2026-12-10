@@ -72,7 +72,7 @@ const DialogContent = React.forwardRef<
     {onClose && (
       <button
         onClick={onClose}
-        className="absolute right-4 top-4 rounded-full p-1.5 text-[#9B9590] hover:bg-muted hover:text-[#3D3B4F] transition-colors"
+        className="absolute right-4 top-4 rounded-full p-1.5 text-[#9B9590] hover:bg-muted hover:text-[#021D42] transition-colors"
       >
         <X className="h-4 w-4" />
       </button>
@@ -95,7 +95,7 @@ function DialogTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>): React.ReactNode {
   return (
     <h2
-      className={cn('text-[17px] font-semibold text-[#3D3B4F] tracking-[-0.01em]', className)}
+      className={cn('text-[17px] font-semibold text-[#021D42] tracking-[-0.01em]', className)}
       {...props}
     />
   );

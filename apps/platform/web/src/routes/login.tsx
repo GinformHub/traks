@@ -34,7 +34,7 @@ const FEATURES = [
 
 function BrandPanel(): ReactElement {
   return (
-    <div className="relative hidden w-[46%] flex-col justify-between overflow-hidden bg-[#3D3B4F] p-12 lg:flex">
+    <div className="relative hidden w-[46%] flex-col justify-between overflow-hidden bg-[#021D42] p-12 lg:flex">
       {/* dot grid on ink */}
       <div
         aria-hidden
@@ -50,7 +50,7 @@ function BrandPanel(): ReactElement {
         <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-md">
           <img src="/logo.svg" alt="" className="h-7 w-7" />
         </span>
-        <span className="text-[20px] font-bold tracking-tight text-white">Traks</span>
+        <span className="text-[20px] font-bold tracking-tight text-white">GINFORM Analytics</span>
       </div>
 
       <div className="relative">
@@ -73,7 +73,7 @@ function BrandPanel(): ReactElement {
       </div>
 
       <p className="relative font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-white/35">
-        Self-hosted · traks.dev
+        GINFORM · privacy-first analytics
       </p>
     </div>
   );
@@ -138,8 +138,8 @@ function LoginPage(): ReactElement {
       <div className="relative flex flex-1 flex-col items-center justify-center px-4 py-12">
         <div className="relative w-full max-w-[384px]">
           <div className="mb-9 flex flex-col items-center lg:hidden">
-            <img src="/logo.svg" alt="Traks" className="h-11 w-11" />
-            <span className="mt-3 text-[19px] font-bold tracking-tight text-[#3D3B4F]">Traks</span>
+            <img src="/logo.svg" alt="GINFORM Analytics" className="h-11 w-11" />
+            <span className="mt-3 text-[19px] font-bold tracking-tight text-[#021D42]">GINFORM Analytics</span>
           </div>
 
           <div className="rounded-[20px] bg-white p-8 shadow-float">
@@ -148,7 +148,7 @@ function LoginPage(): ReactElement {
             ) : (
               <>
                 <div className="mb-6">
-                  <h1 className="text-[18px] font-bold tracking-[-0.01em] text-[#3D3B4F]">
+                  <h1 className="text-[18px] font-bold tracking-[-0.01em] text-[#021D42]">
                     {firstRun ? 'Create your owner account' : 'Sign in'}
                   </h1>
                   <p className="mt-1.5 text-[13px] leading-relaxed text-[#9B99A6]">
@@ -160,7 +160,7 @@ function LoginPage(): ReactElement {
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="mb-1.5 block text-[12.5px] font-semibold text-[#3D3B4F]">
+                    <label className="mb-1.5 block text-[12.5px] font-semibold text-[#021D42]">
                       Email
                     </label>
                     <Input
@@ -174,13 +174,13 @@ function LoginPage(): ReactElement {
                     />
                     {firstRun && (
                       <p className="mt-1.5 text-[12px] text-[#B3B1BE]">
-                        Deployed with Sign in with Cloudflare? Use that account’s email.
+                        Use the email this instance was provisioned with.
                       </p>
                     )}
                   </div>
                   {firstRun && needsCode && !urlParams.get('claim') && (
                     <div>
-                      <label className="mb-1.5 block text-[12.5px] font-semibold text-[#3D3B4F]">
+                      <label className="mb-1.5 block text-[12.5px] font-semibold text-[#021D42]">
                         Claim code
                       </label>
                       <Input
@@ -193,13 +193,13 @@ function LoginPage(): ReactElement {
                         className="h-11 px-4 font-mono text-[14px]"
                       />
                       <p className="mt-1.5 text-[12px] text-[#B3B1BE]">
-                        Shown on the traks.dev deploy page when this instance was created. Lost it?
-                        Run Update there to get a new one.
+                        Provided by the GINFORM platform team when this instance was
+                        provisioned. Ask them to re-issue it if it is lost.
                       </p>
                     </div>
                   )}
                   <div>
-                    <label className="mb-1.5 block text-[12.5px] font-semibold text-[#3D3B4F]">
+                    <label className="mb-1.5 block text-[12.5px] font-semibold text-[#021D42]">
                       Password
                     </label>
                     <Input
