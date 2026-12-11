@@ -369,8 +369,9 @@ function StaffPanel({ workspaceId }: { workspaceId: string }): ReactElement {
         <p className="text-[14px] font-semibold text-[#021D42]">Add GINFORM staff</p>
       </div>
       <p className="mt-1.5 text-[12px] leading-relaxed text-[#9B9590]">
-        Staff sign in with GINFORM, so an email invite cannot create their account. Add a colleague
-        who has already signed in once as an owner of this workspace.
+        GINFORM staff sign in with GINFORM SSO, so email invites are for client accounts only. Once
+        a colleague has signed in with GINFORM, add their @ginform.com email here to make them an
+        owner of this workspace.
       </p>
       <form
         className="mt-3 flex items-center gap-2"

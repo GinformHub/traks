@@ -175,6 +175,12 @@ function LoginPage(): ReactElement {
                       ? 'This dashboard is ready. The account you create will manage it.'
                       : 'Sign in to your dashboard.'}
                   </p>
+                  {!firstRun && (
+                    <p className="mt-2 text-[12px] leading-relaxed text-[#9B99A6]">
+                      GINFORM staff sign in with GINFORM below. Client accounts use the email and
+                      password from their invite.
+                    </p>
+                  )}
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -232,6 +238,19 @@ function LoginPage(): ReactElement {
                     />
                     {firstRun && (
                       <p className="mt-1.5 text-[12px] text-[#B3B1BE]">At least 8 characters</p>
+                    )}
+                    {!firstRun && (
+                      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-[12px] text-[#B3B1BE]">
+                          Client account? Ask your workspace owner for a new invite.
+                        </p>
+                        <a
+                          href="mailto:support@ginform.app?subject=GINFORM%20Analytics%20password%20reset"
+                          className="text-[12px] font-semibold text-[#021D42] underline underline-offset-2"
+                        >
+                          Forgot password?
+                        </a>
+                      </div>
                     )}
                   </div>
 
