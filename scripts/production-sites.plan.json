@@ -1,0 +1,43 @@
+{
+  "environment": "production",
+  "dashboard": "https://analytics.ginform.app",
+  "collector": "https://analytics-collect.ginform.app",
+  "collectorScript": "https://analytics-collect.ginform.app/t.js",
+  "clients": [
+    {
+      "workspace": "America Guest House",
+      "site": "America Guest House",
+      "domain": "americaguesthouse.com",
+      "timezone": "Africa/Porto-Novo",
+      "hosts": ["americaguesthouse.com", "www.americaguesthouse.com"]
+    },
+    {
+      "workspace": "Benin Royal Hotel",
+      "site": "Benin Royal Hotel",
+      "domain": "beninroyalhotel.com",
+      "timezone": "Africa/Porto-Novo",
+      "hosts": ["beninroyalhotel.com", "www.beninroyalhotel.com"]
+    },
+    {
+      "workspace": "Paradisia Hotel",
+      "site": "Paradisia Hotel",
+      "domain": "paradisiahotel.bj",
+      "timezone": "Africa/Porto-Novo",
+      "hosts": ["paradisiahotel.bj", "www.paradisiahotel.bj"]
+    },
+    {
+      "workspace": "Tang Palace Hotel",
+      "site": "Tang Palace Hotel",
+      "domain": "tangpalacehotel.com.gh",
+      "timezone": "Africa/Accra",
+      "hosts": ["tangpalacehotel.com.gh", "www.tangpalacehotel.com.gh"]
+    },
+    {
+      "workspace": "Douglas Luxury Apartments",
+      "site": "Douglas Luxury Apartments",
+      "domain": "douglasluxuryapartments.com",
+      "timezone": "Africa/Accra",
+      "hosts": ["douglasluxuryapartments.com", "www.douglasluxuryapartments.com"]
+    }
+  ]
+}

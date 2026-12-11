@@ -20,3 +20,7 @@ apps/platform/web/public/flags/
 # IDE and router temp files
 .idea/
 .tanstack/
+
+# GINFORM production prep (real configs and generated keys stay local)
+.secrets/
+wrangler.production.toml

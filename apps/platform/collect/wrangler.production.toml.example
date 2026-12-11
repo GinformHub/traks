@@ -1,0 +1,55 @@
+# TEMPLATE ONLY - not deployable as-is.
+#
+# Copy to apps/platform/collect/wrangler.production.toml, replace every <...>,
+# and keep the real file out of git (.gitignore ignores it). Resource creation
+# is documented in docs/PRODUCTION.md. Never point this file at staging data.
+#
+# name = traks-production-collect, collector = https://analytics-collect.ginform.app
+
+name = "traks-production-collect"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Worker custom domain: creates the specific DNS record and edge certificate.
+# This shadows the *.ginform.app wildcard tunnel record for this hostname only.
+routes = [
+  { pattern = "analytics-collect.ginform.app", custom_domain = true }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "traks-production-db"
+database_id = "<PRODUCTION_D1_DATABASE_ID>"
+migrations_dir = "../api/src/db/migrations"
+
+[[ratelimits]]
+name = "RATE_LIMIT"
+namespace_id = "1001"
+simple = { limit = 6000, period = 60 }
+
+[[analytics_engine_datasets]]
+binding = "METRICS"
+dataset = "traks_production_collect_metrics"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SiteLiveStore"]
+
+[[durable_objects.bindings]]
+name = "LIVE"
+class_name = "SiteLiveStore"
+
+# Production Pipelines stream ID from scripts/setup-data-platform.sh prod.
+[[pipelines]]
+binding = "EVENTS"
+stream = "<PRODUCTION_PIPELINES_STREAM_ID>"
+
+[vars]
+ENVIRONMENT = "production"
+
+[observability]
+enabled = true
+
+# Secret to set after the first deploy (never in this file):
+#   wrangler secret put VISITOR_HASH_SECRET -c wrangler.production.toml
