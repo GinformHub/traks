@@ -1,6 +1,7 @@
 import { Context, Next } from 'hono';
 import { eq } from 'drizzle-orm';
 import { getAuth } from '../lib/auth';
+import { isWorkspaceOwner } from '../lib/workspaces';
 import { resolveToken, TOKEN_PREFIX } from '../lib/tokens';
 import { apiTokens } from '../db/schema';
 import type { Bindings, Variables } from '../types';
@@ -13,6 +14,24 @@ export async function sessionOnly(
 ): Promise<Response | void> {
   if (c.req.header('authorization')?.startsWith(`Bearer ${TOKEN_PREFIX}`)) {
     return c.json({ error: 'Not available to API tokens' }, 403);
+  }
+  await next();
+}
+
+/**
+ * Owner-only staff surface. The MCP server is a staff/owner tool: a client
+ * workspace member (or an API token owned by one) is answered 404, the same
+ * hidden-route shape the client portal uses. The instance owner and any
+ * workspace owner pass.
+ */
+export async function requireWorkspaceOwner(
+  c: Context<{ Bindings: Bindings; Variables: Variables }>,
+  next: Next
+): Promise<Response | void> {
+  const db = c.get('db')!;
+  const userId = c.get('userId')!;
+  if (!(await isWorkspaceOwner(db, userId))) {
+    return c.json({ error: 'Not found' }, 404);
   }
   await next();
 }

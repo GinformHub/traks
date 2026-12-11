@@ -112,6 +112,26 @@ export async function getMembership(
 }
 
 /**
+ * True when the user is the instance owner or owns at least one workspace.
+ * The MCP server is a staff/owner surface; a client workspace member (or an
+ * API token owned by one) is denied.
+ */
+export async function isWorkspaceOwner(db: DrizzleD1Database, userId: string): Promise<boolean> {
+  const [owner] = await db
+    .select({ id: workspaceMembers.id })
+    .from(workspaceMembers)
+    .where(and(eq(workspaceMembers.userId, userId), eq(workspaceMembers.role, 'owner')))
+    .limit(1);
+  if (owner) return true;
+  const [user] = await db
+    .select({ isInstanceOwner: users.isInstanceOwner })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
+  return user?.isInstanceOwner === true;
+}
+
+/**
  * Idempotent bootstrap: the caller's default workspace (their oldest
  * membership), with any of their pre-workspace sites (workspace_id NULL)
  * pulled into it. Only the INSTANCE OWNER self-provisions a workspace when

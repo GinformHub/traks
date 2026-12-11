@@ -14,7 +14,7 @@ import { invitationsRoute } from './routes/invitations';
 import { tokensRoute } from './routes/tokens';
 import { mcpHandler } from './routes/mcp';
 import { publicAnalyticsGate, publicRoute } from './routes/public';
-import { requireAuth, sessionOnly } from './middleware/auth';
+import { requireAuth, requireWorkspaceOwner, sessionOnly } from './middleware/auth';
 import { runPrewarm } from './lib/prewarm';
 import { runTableMaintenance } from './lib/table-maintenance';
 import { TABLE_DEV, TABLE_PROD } from '@traks/shared';
@@ -158,6 +158,7 @@ app.route('/api/public', publicRoute);
 app.post(
   '/api/mcp',
   requireAuth,
+  requireWorkspaceOwner,
   mcpHandler((path, init, c) => Promise.resolve(app.request(path, init, c.env, c.executionCtx)))
 );
 // Stateless transport: no SSE stream to resume, no session to delete.
