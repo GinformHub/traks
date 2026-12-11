@@ -12,6 +12,8 @@ import { api } from '@/lib/api';
 export interface Workspace {
   id: string;
   name: string;
+  /** Optional workspace logo; sites prefer their own favicon first. */
+  logo?: string | null;
   role: 'owner' | 'member';
   siteCount: number;
 }
@@ -19,9 +21,12 @@ export interface Workspace {
 interface WorkspaceContextValue {
   workspaces: Workspace[];
   isLoading: boolean;
+  isError: boolean;
+  error: unknown;
   /** The active workspace; null until the list has loaded. */
   current: Workspace | null;
   setCurrentId: (id: string) => void;
+  refetch: () => void;
 }
 
 const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
@@ -29,7 +34,7 @@ const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
 const STORAGE_KEY = 'ginform-analytics-workspace';
 
 export function WorkspaceProvider({ children }: { children: ReactNode }): ReactElement {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['workspaces'],
     queryFn: () => api.getWorkspaces(),
     staleTime: 60_000,
@@ -48,7 +53,17 @@ export function WorkspaceProvider({ children }: { children: ReactNode }): ReactE
   }, []);
 
   return (
-    <WorkspaceContext.Provider value={{ workspaces, isLoading, current, setCurrentId }}>
+    <WorkspaceContext.Provider
+      value={{
+        workspaces,
+        isLoading,
+        isError,
+        error,
+        current,
+        setCurrentId,
+        refetch: () => void refetch(),
+      }}
+    >
       {children}
     </WorkspaceContext.Provider>
   );
@@ -58,4 +73,9 @@ export function useWorkspace(): WorkspaceContextValue {
   const ctx = useContext(WorkspaceContext);
   if (!ctx) throw new Error('useWorkspace must be used within WorkspaceProvider');
   return ctx;
+}
+
+/** For surfaces that can render outside a workspace (a public share page). */
+export function useWorkspaceOptional(): WorkspaceContextValue | null {
+  return useContext(WorkspaceContext);
 }

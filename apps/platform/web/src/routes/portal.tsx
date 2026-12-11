@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate, useLocation, Link, Outlet } from '@tanstack/react-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import {
   User,
   ChevronDown,
@@ -19,6 +20,8 @@ import {
 import { authClient } from '@/lib/auth-client';
 import { destroyUrl, updateUrl, useInstanceConfig, useLatestVersion } from '@/lib/config';
 import { useWorkspace, WorkspaceProvider } from '@/lib/workspace';
+import { useOnlineStatus } from '@/lib/network';
+import { OfflineBanner } from '@/components/OfflineState';
 import { WorkspaceSwitcher } from '@/components/layout/WorkspaceSwitcher';
 import {
   DropdownMenu,
@@ -45,7 +48,16 @@ export const Route = createFileRoute('/portal')({
 
 function PortalLayout(): React.ReactNode {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const online = useOnlineStatus();
+  const wasOnline = useRef(online);
   const { data: session, isPending } = authClient.useSession();
+
+  // Re-read what failed while the connection was gone, as soon as it returns.
+  useEffect(() => {
+    if (online && !wasOnline.current) void queryClient.refetchQueries();
+    wasOnline.current = online;
+  }, [online, queryClient]);
 
   useEffect(() => {
     if (!isPending && !session) {
@@ -76,6 +88,7 @@ function PortalLayout(): React.ReactNode {
     <WorkspaceProvider>
       <div className="min-h-screen bg-[#F9F8F6]">
         <PortalHeader />
+        {!online && <OfflineBanner onRetry={() => void queryClient.refetchQueries()} />}
         <UpdateBanner />
 
         {/* Child routes render here */}
@@ -113,10 +126,10 @@ function PortalHeader(): React.ReactNode {
               GINFORM Analytics
             </span>
           </Link>
-          <BreadcrumbSlash />
+          {current && <BreadcrumbSlash />}
           <WorkspaceSwitcher />
           <span className="hidden h-full items-center lg:flex">
-            <BreadcrumbSlash />
+            {current && <BreadcrumbSlash />}
             <nav className="flex h-full items-center gap-0.5">
               {tabs.map(tab => (
                 <HeaderTab key={tab.to} to={tab.to} alsoMatchPaths={tab.alsoMatchPaths}>
@@ -154,7 +167,7 @@ const NAV_TABS: { to: string; label: string; alsoMatchPaths?: string[]; ownerOnl
   { to: '/portal/sites', label: 'Sites', alsoMatchPaths: ['/portal/site/'] },
   { to: '/portal/skill', label: 'Skill' },
   { to: '/portal/mcp', label: 'MCP server' },
-  { to: '/portal/tokens', label: 'API tokens' },
+  { to: '/portal/tokens', label: 'Access tokens' },
   { to: '/portal/members', label: 'Members', ownerOnly: true },
   { to: '/portal/settings', label: 'Settings' },
 ];
@@ -453,7 +466,7 @@ function UserMenu(): React.ReactNode {
                 className="flex items-center gap-3 px-4 py-2.5 text-[#9B9590] focus:text-[#e5484d] focus:bg-red-50 cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
-                Destroy this instance…
+                Delete this dashboard…
               </DropdownMenuItem>
             </>
           )}
@@ -493,7 +506,7 @@ function ContactDialog({
   const [copied, setCopied] = useState<'email' | 'details' | null>(null);
   const details = [
     config?.version && `GINFORM Analytics v${config.version}`,
-    config?.instanceName && `instance ${config.instanceName}`,
+    config?.instanceName && `dashboard ${config.instanceName}`,
   ]
     .filter(Boolean)
     .join(' · ');
@@ -620,10 +633,9 @@ function DestroyDialog({
   const config = useInstanceConfig();
   const name = config?.instanceName;
   const removed: { label: string; detail: string }[] = [
-    { label: 'Both Workers', detail: 'collect and dashboard' },
-    { label: 'Database and cache', detail: 'D1 and KV' },
-    { label: 'Event pipeline', detail: 'stream, sink and catalog' },
-    { label: 'Everything in the dashboard', detail: 'sites, goals, funnels, members, history' },
+    { label: 'The dashboard and its records', detail: 'sites, goals, funnels, members' },
+    { label: 'Collected analytics', detail: 'all history and raw events' },
+    { label: 'Access', detail: 'sign-ins and invitations stop working' },
   ];
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -638,12 +650,11 @@ function DestroyDialog({
                 Destroy <span className="font-mono">{name}</span>?
               </>
             ) : (
-              'Destroy this instance?'
+              'Delete this dashboard?'
             )}
           </DialogTitle>
           <DialogDescription>
-            Everything GINFORM Analytics created in this Cloudflare account is removed. There is no
-            undo.
+            Everything GINFORM Analytics stores for this dashboard is removed. There is no undo.
           </DialogDescription>
         </DialogHeader>
         <DialogBody className="flex flex-col gap-3">
@@ -662,12 +673,10 @@ function DestroyDialog({
             </ul>
           </div>
           <div className="rounded-[14px] bg-[#FBEDE8] px-4 py-3 text-[12.5px] leading-relaxed text-[#8A3A27]">
-            The raw events bucket is emptied only if you give the wizard a storage token. Without
-            one it stays in your account and keeps costing R2 storage.
+            Collected analytics are removed with the dashboard. There is no second copy to restore.
           </div>
           <p className="text-[12px] leading-relaxed text-[#9B9590]">
-            Nothing is deleted yet. The GINFORM platform team asks you to confirm the instance name
-            before it removes anything.
+            Nothing is deleted yet. GINFORM will confirm before removing anything.
           </p>
         </DialogBody>
         <DialogFooter className="mx-6 border-t border-[#e6e5ea]/50 px-0 pb-5 pt-4">

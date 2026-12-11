@@ -1,8 +1,8 @@
 import { useState, type ReactElement } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Globe, ArrowRight, Check, CheckCircle2, Copy, Zap } from 'lucide-react';
-import { SiteFavicon } from './SiteFavicon';
+import { ArrowRight, Check, CheckCircle2, Copy, Zap } from 'lucide-react';
+import { PropertyMark } from './PropertyMark';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -164,9 +164,6 @@ export function AddSiteWizard({
                 exit={{ opacity: 0, x: -10 }}
                 transition={{ duration: 0.15 }}
               >
-                <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center mb-3">
-                  <Globe className="w-5 h-5 text-foreground" strokeWidth={1.7} />
-                </div>
                 <DialogTitle>Add a new site</DialogTitle>
                 <DialogDescription>
                   Enter your website details to get started with analytics.
@@ -181,7 +178,7 @@ export function AddSiteWizard({
                 transition={{ duration: 0.15 }}
               >
                 <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-mint/15">
-                  <SiteFavicon favicon={favicon} size={22} fallbackClassName="text-[#0E9F6E]" />
+                  <PropertyMark name={createdSite?.name ?? 'Site'} favicon={favicon} size={22} />
                 </div>
                 <DialogTitle className="flex items-center gap-2">
                   {createdSite?.name} is ready
@@ -213,7 +210,7 @@ export function AddSiteWizard({
                     Site Name
                   </label>
                   <Input
-                    placeholder="My SaaS"
+                    placeholder="My hotel"
                     value={name}
                     maxLength={100}
                     aria-invalid={touched.name && !!nameError}
@@ -274,7 +271,7 @@ export function AddSiteWizard({
                 <div className="relative rounded-xl border border-[#e6e5ea] bg-[#F9F8F6] overflow-hidden">
                   <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#e6e5ea]/60">
                     <span className="text-[11px] font-medium text-[#B5B0AA] uppercase tracking-wider">
-                      HTML Snippet
+                      Tracking code
                     </span>
                     <button
                       onClick={handleCopy}

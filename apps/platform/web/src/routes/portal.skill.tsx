@@ -51,8 +51,8 @@ function SkillPage(): ReactElement {
               .claude/skills/ginform-analytics/
             </code>{' '}
             folder and connect the MCP server. Your coding agent can then instrument your
-            site&rsquo;s code and configure goals and funnels here, in one task. Mint the API token
-            in{' '}
+            site&rsquo;s code and configure goals and funnels here, in one task. Create the access
+            token in{' '}
             <Link
               to="/portal/mcp"
               className="font-semibold text-[#021D42] underline-offset-2 hover:underline"
@@ -101,7 +101,7 @@ function SkillPage(): ReactElement {
         <div className="flex items-center justify-between border-b border-[#EEEDE9] px-5 py-3">
           <span className="font-mono text-[11.5px] text-[#9B9590]">SKILL.md</span>
           <span className="text-[11px] text-[#B5B0AA]">
-            Your instance URLs are already filled in
+            Your dashboard URLs are already filled in
           </span>
         </div>
         <pre className="max-h-[560px] overflow-y-auto whitespace-pre-wrap px-5 py-4 font-mono text-[12px] leading-relaxed text-[#021D42]">

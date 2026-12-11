@@ -14,22 +14,22 @@ const FEATURES = [
   {
     icon: ShieldCheck,
     title: 'Cookieless & private',
-    desc: 'No cookies, no fingerprinting, no consent banners needed.',
+    desc: 'No cookies, no fingerprinting, no consent banners.',
   },
   {
     icon: Lock,
-    title: 'Yours, entirely',
-    desc: 'Runs in your own Cloudflare account. Data never leaves it.',
+    title: 'Your data, yours',
+    desc: 'Traffic data stays private and is never sold or shared.',
   },
   {
     icon: Activity,
     title: 'Live by default',
-    desc: 'Realtime visitors, pageviews, and goals as they happen.',
+    desc: 'Visitors, pageviews and sources as they happen.',
   },
   {
     icon: Filter,
     title: 'Deep when you need it',
-    desc: 'Funnels, saved segments, UTM breakdowns, custom events.',
+    desc: 'Pages, sources, locations and devices, down to the detail.',
   },
 ];
 
@@ -56,7 +56,7 @@ function BrandPanel(): ReactElement {
 
       <div className="relative">
         <h2 className="max-w-[380px] text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-white">
-          Web analytics that lives in <span className="text-mint">your</span> Cloudflare account
+          The numbers behind <span className="text-mint">your</span> hotel&rsquo;s website
         </h2>
         <div className="mt-9 space-y-6">
           {FEATURES.map(f => (
@@ -73,9 +73,7 @@ function BrandPanel(): ReactElement {
         </div>
       </div>
 
-      <p className="relative font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-white/35">
-        GINFORM · privacy-first analytics
-      </p>
+      <p className="relative text-[11px] text-white/35">© 2026 GINFORM</p>
     </div>
   );
 }
@@ -170,12 +168,12 @@ function LoginPage(): ReactElement {
               <>
                 <div className="mb-6">
                   <h1 className="text-[18px] font-bold tracking-[-0.01em] text-[#021D42]">
-                    {firstRun ? 'Create your owner account' : 'Sign in'}
+                    {firstRun ? 'Create your account' : 'Sign in'}
                   </h1>
                   <p className="mt-1.5 text-[13px] leading-relaxed text-[#9B99A6]">
                     {firstRun
-                      ? 'This instance is unclaimed. The account you create here becomes its owner, and sign-ups close afterwards.'
-                      : 'Welcome back. Sign in to your dashboard.'}
+                      ? 'This dashboard is ready. The account you create will manage it.'
+                      : 'Sign in to your dashboard.'}
                   </p>
                 </div>
 
@@ -195,14 +193,14 @@ function LoginPage(): ReactElement {
                     />
                     {firstRun && (
                       <p className="mt-1.5 text-[12px] text-[#B3B1BE]">
-                        Use the email this instance was provisioned with.
+                        Use the email you were given access with.
                       </p>
                     )}
                   </div>
                   {firstRun && needsCode && !urlParams.get('claim') && (
                     <div>
                       <label className="mb-1.5 block text-[12.5px] font-semibold text-[#021D42]">
-                        Claim code
+                        Setup code
                       </label>
                       <Input
                         type="text"
@@ -214,8 +212,7 @@ function LoginPage(): ReactElement {
                         className="h-11 px-4 font-mono text-[14px]"
                       />
                       <p className="mt-1.5 text-[12px] text-[#B3B1BE]">
-                        Provided by the GINFORM platform team when this instance was provisioned.
-                        Ask them to re-issue it if it is lost.
+                        Enter the code you were given.
                       </p>
                     </div>
                   )}
@@ -267,19 +264,11 @@ function LoginPage(): ReactElement {
                     >
                       Sign in with GINFORM
                     </Button>
-                    <p className="mt-2 text-center text-[12px] text-[#B3B1BE]">
-                      For GINFORM staff. Clients sign in with the email and password they were
-                      invited with.
-                    </p>
                   </>
                 )}
               </>
             )}
           </div>
-
-          <p className="mt-7 text-center font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#B3B1BE]">
-            Self-hosted instance · {window.location.host}
-          </p>
         </div>
       </div>
     </div>

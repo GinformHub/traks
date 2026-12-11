@@ -11,7 +11,6 @@ import {
   Zap,
   Trash2,
   BookmarkPlus,
-  Globe,
 } from 'lucide-react';
 import type {
   PeriodParam,
@@ -70,6 +69,10 @@ import {
 import { PeriodPicker, periodLabel } from '@/components/layout/PeriodPicker';
 import { Sticker } from '@/components/ui/sticker';
 import { api, type AnalyticsFilters } from '@/lib/api';
+import { useWorkspaceOptional } from '@/lib/workspace';
+import { isNetworkError } from '@/lib/network';
+import { OfflineState } from '@/components/OfflineState';
+import { PropertyMark } from '@/components/sites/PropertyMark';
 import { publicStatsApi, type StatsApi } from '@/lib/publicApi';
 import { propsSearch, type SiteSearch } from './portal.site.$siteId';
 import { FieldError } from '@/components/ui/field-error';
@@ -206,7 +209,7 @@ function InstallModal({
           <DialogDescription>
             Install the tracker on{' '}
             <span className="font-semibold text-[#021D42]">{site?.domain}</span>. Pick your stack
-            for exact steps with your site key filled in.
+            for exact steps with your tracking code filled in.
           </DialogDescription>
         </DialogHeader>
 
@@ -1008,6 +1011,7 @@ export function SiteDashboard({
   const { period: searchPeriod } = search;
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const workspace = useWorkspaceOptional()?.current ?? null;
   // Share pages offer presets only (the public API refuses custom ranges), so
   // a hand-edited share link with one falls back to today.
   const period: PeriodParam =
@@ -1204,7 +1208,9 @@ export function SiteDashboard({
   const {
     data: siteData,
     isError: siteError,
+    error: siteQueryError,
     isLoading: siteLoading,
+    refetch: refetchSite,
   } = useQuery({
     queryKey: ['site', siteId],
     queryFn: async () => {
@@ -1621,12 +1627,16 @@ export function SiteDashboard({
   const currentVisitors: number | null = realtime.data?.currentVisitors ?? null;
 
   if (siteError || (!siteLoading && !site)) {
+    if (isNetworkError(siteQueryError)) {
+      return (
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <OfflineState onRetry={() => void refetchSite()} />
+        </div>
+      );
+    }
     return (
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="rounded-[20px] bg-white px-8 py-16 text-center shadow-float">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-muted">
-            <Globe className="h-8 w-8 text-[#9B9590]" />
-          </div>
           <p className="text-[17px] font-semibold text-[#021D42]">Site not found</p>
           <p className="mx-auto mt-2 max-w-sm text-[14px] text-[#9B9590]">
             It may have been deleted, or this link points somewhere that no longer exists.
@@ -1728,16 +1738,12 @@ export function SiteDashboard({
               </Link>
             )}
             <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[12px] bg-white ring-1 ring-[#E6E4DE]">
-              {site?.favicon ? (
-                <img
-                  src={site.favicon}
-                  alt=""
-                  draggable={false}
-                  className="h-[22px] w-[22px] rounded-[5px] object-contain"
-                />
-              ) : (
-                <Globe className="h-[18px] w-[18px] text-[#6E6C7C]" strokeWidth={1.7} />
-              )}
+              <PropertyMark
+                name={site?.name ?? 'Site'}
+                favicon={site?.favicon}
+                logo={workspace?.logo}
+                size={24}
+              />
             </span>
             <div className="min-w-0">
               <h1 className="truncate text-[21px] font-bold leading-tight text-[#021D42] tracking-[-0.025em]">

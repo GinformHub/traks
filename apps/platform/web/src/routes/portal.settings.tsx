@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/dialog';
 import { FieldError } from '@/components/ui/field-error';
 import { TimezoneSelect, offsetLabel } from '@/components/ui/timezone-select';
-import { SiteFavicon } from '@/components/sites/SiteFavicon';
+import { PropertyMark } from '@/components/sites/PropertyMark';
 import { api, ApiError } from '@/lib/api';
 import { useWorkspace } from '@/lib/workspace';
 
@@ -353,7 +353,7 @@ function TimezoneSection({
             className="flex min-w-0 items-center justify-between gap-3 rounded-[10px] bg-[#F9F8F6] px-3 py-2"
           >
             <span className="flex min-w-0 items-center gap-2">
-              <SiteFavicon favicon={s.favicon} size={16} fallbackClassName="text-[#9B9590]" />
+              <PropertyMark name={s.name} favicon={s.favicon} logo={current?.logo} size={16} />
               <span className="truncate text-[12.5px] text-[#021D42]">{s.domain || s.name}</span>
             </span>
             <span
@@ -508,7 +508,7 @@ function DangerSection({ isLastWorkspace }: { isLastWorkspace: boolean }): React
                 ? 'This is your only workspace; create another from the header switcher first.'
                 : 'The workspace is empty. Members lose access and pending invites stop working.'
             : workspaces.length <= 1
-              ? 'This is your only workspace here - leaving also removes your account on this instance.'
+              ? 'This is your only workspace here - leaving also removes your account on this dashboard.'
               : 'You give up access to its sites and dashboards. Your other workspaces are unaffected.'
         }
         aside={
@@ -549,7 +549,7 @@ function DangerSection({ isLastWorkspace }: { isLastWorkspace: boolean }): React
             <DialogTitle>Leave {current.name}?</DialogTitle>
             <DialogDescription>
               {workspaces.length <= 1
-                ? 'You immediately lose access to its sites and dashboards. Since this is your only workspace on this instance, your account here is removed as well, and you would need a new invitation to come back. Nothing happens to the sites or their data.'
+                ? 'You immediately lose access to its sites and dashboards. Since this is your only workspace on this dashboard, your account here is removed as well, and you would need a new invitation to come back. Nothing happens to the sites or their data.'
                 : 'You immediately lose access to its sites and dashboards. Your other workspaces are unaffected, and you can only return if an owner invites you again.'}
             </DialogDescription>
           </DialogHeader>

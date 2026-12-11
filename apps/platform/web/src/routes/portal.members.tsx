@@ -290,8 +290,8 @@ function OwnerView({
                 </DialogTitle>
                 <DialogDescription>
                   {confirmMember.userId === myUserId
-                    ? 'You immediately lose access to this workspace. As an owner, you can only leave while the workspace has another owner. If this was your only workspace on this instance, your account here is removed as well and you would need a new invitation to come back.'
-                    : `${confirmMember.email} immediately loses access to ${workspaceName}. If this is their only workspace on this instance, their account here is removed entirely and a new invitation would be needed to bring them back. Sites and analytics data stay in the workspace.`}
+                    ? 'You immediately lose access to this workspace. As an owner, you can only leave while the workspace has another owner. If this was your only workspace on this dashboard, your account here is removed as well and you would need a new invitation to come back.'
+                    : `${confirmMember.email} immediately loses access to ${workspaceName}. If this is their only workspace on this dashboard, their account here is removed entirely and a new invitation would be needed to bring them back. Sites and analytics data stay in the workspace.`}
                 </DialogDescription>
               </DialogHeader>
               <DialogFooter className="mx-6 border-t border-[#e6e5ea]/50 px-0 pb-5 pt-4">

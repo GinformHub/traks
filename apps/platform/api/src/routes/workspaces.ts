@@ -31,6 +31,7 @@ export const workspacesRoute = app
         id: workspaces.id,
         name: workspaces.name,
         slug: workspaces.slug,
+        logo: workspaces.logo,
         role: workspaceMembers.role,
         createdAt: workspaces.createdAt,
         siteCount: sql<number>`(SELECT count(*) FROM sites WHERE sites.workspace_id = ${workspaces.id})`,

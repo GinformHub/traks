@@ -1,13 +1,15 @@
 import { useState, useMemo, useRef, type ReactElement } from 'react';
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { useQuery, useQueryClient, keepPreviousData } from '@tanstack/react-query';
-import { Plus, Globe, Search, X, RefreshCw } from 'lucide-react';
+import { Plus, Search, X, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { api } from '@/lib/api';
 import { useWorkspace } from '@/lib/workspace';
 import { SiteTile } from '@/components/sites/SiteTile';
 import { AddSiteWizard } from '@/components/sites/AddSiteWizard';
+import { OfflineState } from '@/components/OfflineState';
+import { isNetworkError } from '@/lib/network';
 import { SiteSortMenu, SITE_SORT_NAMES, type SiteSort } from '@/components/sites/SiteSortMenu';
 
 export const Route = createLazyFileRoute('/portal/sites')({
@@ -39,7 +41,13 @@ const byName = (a: any, b: any): number =>
 
 function SitesPage(): ReactElement {
   const queryClient = useQueryClient();
-  const { current: workspace, isLoading: workspaceLoading } = useWorkspace();
+  const {
+    current: workspace,
+    isLoading: workspaceLoading,
+    isError: workspaceError,
+    error: workspaceErrorDetail,
+    refetch: refetchWorkspaces,
+  } = useWorkspace();
   const [wizardOpen, setWizardOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -50,6 +58,7 @@ function SitesPage(): ReactElement {
     isLoading: sitesLoading,
     isFetching,
     isError,
+    error: sitesError,
     refetch,
   } = useQuery({
     queryKey: ['sites', workspace?.id],
@@ -158,7 +167,11 @@ function SitesPage(): ReactElement {
         <div>
           <h1 className="text-[26px] font-bold text-[#021D42] tracking-[-0.02em]">Your Sites</h1>
           <p className="mt-1 text-[14px] text-[#9B9590]">
-            {workspace ? `Sites in ${workspace.name}` : 'Select a site to view its analytics'}
+            {workspace
+              ? `Sites in ${workspace.name}`
+              : workspaceError
+                ? 'Your websites'
+                : 'Select a site to view its analytics'}
           </p>
         </div>
         <div className="flex w-full items-center justify-end gap-2 sm:w-auto sm:gap-3">
@@ -217,39 +230,57 @@ function SitesPage(): ReactElement {
       <AddSiteWizard open={wizardOpen} onOpenChange={setWizardOpen} workspaceId={workspace?.id} />
 
       {/* Site tiles grid */}
-      {isLoading ? (
+      {workspaceError ? (
+        isNetworkError(workspaceErrorDetail) ? (
+          <OfflineState onRetry={refetchWorkspaces} />
+        ) : (
+          <div role="alert" className="rounded-[20px] bg-white px-8 py-16 text-center shadow-float">
+            <p className="text-[17px] font-semibold text-[#021D42]">
+              Couldn&rsquo;t load your workspaces
+            </p>
+            <p className="mx-auto mt-2 max-w-sm text-[14px] text-[#9B9590]">
+              Check your connection and try again.
+            </p>
+            <button
+              onClick={refetchWorkspaces}
+              className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#021D42] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2C2B3B]"
+            >
+              Try again
+            </button>
+          </div>
+        )
+      ) : isLoading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {[...Array(3)].map((_, i) => (
             <div key={i} className="h-[248px] animate-pulse rounded-[20px] bg-white shadow-float" />
           ))}
         </div>
       ) : isError ? (
-        <div className="rounded-[20px] bg-white px-8 py-16 text-center shadow-float">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-muted">
-            <Globe className="h-8 w-8 text-[#9B9590]" />
+        isNetworkError(sitesError) ? (
+          <OfflineState onRetry={() => void refetch()} />
+        ) : (
+          <div role="alert" className="rounded-[20px] bg-white px-8 py-16 text-center shadow-float">
+            <p className="text-[17px] font-semibold text-[#021D42]">
+              Couldn&rsquo;t load your sites
+            </p>
+            <p className="mx-auto mt-2 max-w-sm text-[14px] text-[#9B9590]">
+              Your sites are safe. Check your connection and try again.
+            </p>
+            <button
+              onClick={() => void refetch()}
+              className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#021D42] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2C2B3B]"
+            >
+              Try again
+            </button>
           </div>
-          <p className="text-[17px] font-semibold text-[#021D42]">Couldn&rsquo;t load your sites</p>
-          <p className="mx-auto mt-2 max-w-sm text-[14px] text-[#9B9590]">
-            Your sites are safe; this instance just couldn&rsquo;t be reached. Check your connection
-            and try again.
-          </p>
-          <button
-            onClick={() => void refetch()}
-            className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#021D42] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2C2B3B]"
-          >
-            Try again
-          </button>
-        </div>
+        )
       ) : allSites.length === 0 ? (
         <div className="rounded-[20px] bg-white px-8 py-16 text-center shadow-float">
-          <div className="mx-auto w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mb-4">
-            <Globe className="h-8 w-8 text-foreground" />
-          </div>
           <p className="text-[17px] font-semibold text-[#021D42]">No sites yet</p>
           <p className="mt-2 text-[14px] text-[#9B9590] max-w-sm mx-auto">
             {isWorkspaceOwner
-              ? 'Add your first website to start tracking visitors, pageviews, and more'
-              : 'A workspace owner needs to add a site before there is anything to see here'}
+              ? 'Add your first website to see visitors, pageviews and more.'
+              : 'Ask your account owner to add a site.'}
           </p>
           {isWorkspaceOwner && (
             <Button variant="dark" onClick={() => setWizardOpen(true)} className="mt-5 px-6">
@@ -278,6 +309,7 @@ function SitesPage(): ReactElement {
                 <SiteTile
                   key={site.id}
                   site={site}
+                  workspaceLogo={workspace?.logo}
                   color={color}
                   stats={batchStats[site.id]}
                   isStatsLoading={batchStatsLoading}

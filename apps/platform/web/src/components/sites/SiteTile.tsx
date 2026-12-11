@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import type { TimeseriesPoint } from '@traks/shared';
 import { api } from '@/lib/api';
 import { SiteTileStats } from './SiteTileStats';
-import { SiteFavicon } from './SiteFavicon';
+import { PropertyMark } from './PropertyMark';
 
 export interface TileColor {
   /** Deep companion: icon, sparkline stroke, arrow. */
@@ -72,6 +72,7 @@ function Sparkline({
 
 export function SiteTile({
   site,
+  workspaceLogo,
   color,
   stats,
   isStatsLoading,
@@ -79,6 +80,7 @@ export function SiteTile({
   batchIndex,
 }: {
   site: { id: string; name: string; domain: string; favicon?: string | null };
+  workspaceLogo?: string | null;
   color: TileColor;
   stats: { visitors: number; pageviews: number; sessions: number } | undefined;
   isStatsLoading: boolean;
@@ -113,7 +115,7 @@ export function SiteTile({
         <div className="flex items-center gap-3">
           {/* Neutral chip for every site; the tile's hue lives in the chart line only. */}
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-[#F2F1ED] transition-transform duration-300 group-hover:scale-110">
-            <SiteFavicon favicon={site.favicon} size={24} fallbackClassName="text-[#021D42]" />
+            <PropertyMark name={site.name} favicon={site.favicon} logo={workspaceLogo} size={24} />
           </div>
           <div className="min-w-0 flex-1">
             <h3 className="truncate text-[15px] font-bold leading-tight text-[#021D42]">

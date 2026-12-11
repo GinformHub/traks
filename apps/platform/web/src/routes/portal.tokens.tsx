@@ -74,10 +74,10 @@ function TokensPage(): ReactElement {
     <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
       <div className="mb-6 flex max-w-4xl flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[26px] font-bold text-[#021D42] tracking-[-0.02em]">API tokens</h1>
+          <h1 className="text-[26px] font-bold text-[#021D42] tracking-[-0.02em]">Access tokens</h1>
           <p className="mt-1 max-w-[62ch] text-[14px] text-[#9B9590]">
             Let agents and scripts read {current ? current.name : 'this workspace'}&rsquo;s
-            analytics through the API and the{' '}
+            analytics through the{' '}
             <Link
               to="/portal/mcp"
               className="font-medium text-[#6E6C7C] underline-offset-2 hover:text-[#021D42] hover:underline"
