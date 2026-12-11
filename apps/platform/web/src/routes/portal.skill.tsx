@@ -4,9 +4,10 @@ import { Bot, Check, Copy, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { skillMarkdown } from '@/lib/skill';
 import { useCollectUrl } from '@/lib/config';
+import { OwnerOnly } from '@/components/layout/OwnerOnly';
 
 export const Route = createFileRoute('/portal/skill')({
-  component: SkillPage,
+  component: StaffSkillPage,
 });
 
 /**
@@ -14,6 +15,14 @@ export const Route = createFileRoute('/portal/skill')({
  * instrument a site with GINFORM Analytics and configure goals/funnels over MCP, with
  * this instance's real URLs baked in. Tokens are minted in Settings.
  */
+function StaffSkillPage(): ReactElement {
+  return (
+    <OwnerOnly>
+      <SkillPage />
+    </OwnerOnly>
+  );
+}
+
 function SkillPage(): ReactElement {
   const collectUrl = useCollectUrl();
   const origin = window.location.origin;

@@ -23,9 +23,10 @@ import {
 } from '@/components/tokens/tokens';
 import { api } from '@/lib/api';
 import { useWorkspace } from '@/lib/workspace';
+import { OwnerOnly } from '@/components/layout/OwnerOnly';
 
 export const Route = createFileRoute('/portal/tokens')({
-  component: TokensPage,
+  component: StaffTokensPage,
 });
 
 const CARD = 'rounded-[20px] bg-white shadow-float';
@@ -37,6 +38,14 @@ const CARD = 'rounded-[20px] bg-white shadow-float';
  * work everywhere and must stay revocable). The server caps tokens per person
  * across all workspaces, so the count shown is the all-workspaces one.
  */
+function StaffTokensPage(): ReactElement {
+  return (
+    <OwnerOnly>
+      <TokensPage />
+    </OwnerOnly>
+  );
+}
+
 function TokensPage(): ReactElement {
   const queryClient = useQueryClient();
   const { current } = useWorkspace();

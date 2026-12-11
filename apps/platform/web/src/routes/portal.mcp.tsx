@@ -14,9 +14,10 @@ import { api } from '@/lib/api';
 import { useWorkspace } from '@/lib/workspace';
 import { useCollectUrl } from '@/lib/config';
 import { skillMarkdown } from '@/lib/skill';
+import { OwnerOnly } from '@/components/layout/OwnerOnly';
 
 export const Route = createFileRoute('/portal/mcp')({
-  component: McpPage,
+  component: StaffMcpPage,
 });
 
 /* ── clients ────────────────────────────────────────────────────── */
@@ -162,6 +163,14 @@ const EYEBROW = 'text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#9B959
  * skill) beside the tool reference. Tokens themselves are managed on the API
  * tokens tab.
  */
+function StaffMcpPage(): ReactElement {
+  return (
+    <OwnerOnly>
+      <McpPage />
+    </OwnerOnly>
+  );
+}
+
 function McpPage(): ReactElement {
   const queryClient = useQueryClient();
   const { current } = useWorkspace();

@@ -165,9 +165,9 @@ function PortalHeader(): React.ReactNode {
 
 const NAV_TABS: { to: string; label: string; alsoMatchPaths?: string[]; ownerOnly?: boolean }[] = [
   { to: '/portal/sites', label: 'Sites', alsoMatchPaths: ['/portal/site/'] },
-  { to: '/portal/skill', label: 'Skill' },
-  { to: '/portal/mcp', label: 'MCP server' },
-  { to: '/portal/tokens', label: 'Access tokens' },
+  { to: '/portal/skill', label: 'Skill', ownerOnly: true },
+  { to: '/portal/mcp', label: 'MCP server', ownerOnly: true },
+  { to: '/portal/tokens', label: 'Access tokens', ownerOnly: true },
   { to: '/portal/members', label: 'Members', ownerOnly: true },
   { to: '/portal/settings', label: 'Settings' },
 ];

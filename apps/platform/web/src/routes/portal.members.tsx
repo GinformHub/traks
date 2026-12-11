@@ -17,9 +17,10 @@ import { FieldError } from '@/components/ui/field-error';
 import { api, ApiError } from '@/lib/api';
 import { authClient } from '@/lib/auth-client';
 import { useWorkspace } from '@/lib/workspace';
+import { OwnerOnly } from '@/components/layout/OwnerOnly';
 
 export const Route = createFileRoute('/portal/members')({
-  component: MembersPage,
+  component: StaffMembersPage,
 });
 
 type Role = 'owner' | 'member';
@@ -54,6 +55,14 @@ const AVATAR_COLORS = ['#021D42', '#5B9A6F', '#6B8EAD', '#D4A574', '#E07A5F'];
  * pending invites as dashed rows - and an always-visible invite panel on the
  * right. No dialog: the invite link appears in the panel, shown once.
  */
+function StaffMembersPage(): ReactElement {
+  return (
+    <OwnerOnly>
+      <MembersPage />
+    </OwnerOnly>
+  );
+}
+
 function MembersPage(): ReactElement {
   const { current } = useWorkspace();
   const isOwner = current?.role === 'owner';

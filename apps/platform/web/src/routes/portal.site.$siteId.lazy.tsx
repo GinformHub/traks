@@ -475,8 +475,8 @@ function DeleteSiteModal({
           <DialogTitle>Delete {site?.name || 'this site'}?</DialogTitle>
           <DialogDescription>
             This permanently removes the site, its tracking keys, goals, segments and funnels, and
-            cuts off access to all of its analytics. Raw events already collected stay in your R2
-            bucket but can never be viewed from GINFORM Analytics again. This cannot be undone.
+            cuts off access to all of its analytics. Raw events already collected are retained but
+            can never be viewed here again. This cannot be undone.
           </DialogDescription>
         </DialogHeader>
 
@@ -766,11 +766,13 @@ function SegmentsMenu({
   siteId,
   filters,
   hasFilters,
+  canManage,
   onApply,
 }: {
   siteId: string;
   filters: AnalyticsFilters;
   hasFilters: boolean;
+  canManage: boolean;
   onApply: (filters: SegmentFilters) => void;
 }): ReactElement {
   const queryClient = useQueryClient();
@@ -859,7 +861,9 @@ function SegmentsMenu({
             </p>
           ) : segments.length === 0 ? (
             <p className="px-4 pb-3 pt-1 text-[12.5px] leading-relaxed text-[#9B9590]">
-              No saved segments. Filter the dashboard (click any row), then save the view here.
+              {canManage
+                ? 'No saved segments. Filter the dashboard (click any row), then save the view here.'
+                : 'No saved segments.'}
             </p>
           ) : (
             segments.map(segment => (
@@ -879,20 +883,22 @@ function SegmentsMenu({
                       .join(' · ')}
                   </span>
                 </span>
-                <button
-                  onClick={e => {
-                    e.stopPropagation();
-                    deleteSegment.mutate(segment.id);
-                  }}
-                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[#B5B0AA] opacity-0 transition-all hover:text-[#e07a5f] group-hover:opacity-100 [@media(hover:none)]:opacity-100 cursor-pointer"
-                  title="Delete segment"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
+                {canManage && (
+                  <button
+                    onClick={e => {
+                      e.stopPropagation();
+                      deleteSegment.mutate(segment.id);
+                    }}
+                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[#B5B0AA] opacity-0 transition-all hover:text-[#e07a5f] group-hover:opacity-100 [@media(hover:none)]:opacity-100 cursor-pointer"
+                    title="Delete segment"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                )}
               </DropdownMenuItem>
             ))
           )}
-          {hasFilters && (
+          {hasFilters && canManage && (
             <>
               <DropdownMenuSeparator />
               <DropdownMenuItem
@@ -1012,6 +1018,8 @@ export function SiteDashboard({
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const workspace = useWorkspaceOptional()?.current ?? null;
+  // Agent tooling is staff/owner surface: clients never see it.
+  const canSeeAgentTools = !shared && workspace?.role === 'owner';
   // Share pages offer presets only (the public API refuses custom ranges), so
   // a hand-edited share link with one falls back to today.
   const period: PeriodParam =
@@ -1494,7 +1502,7 @@ export function SiteDashboard({
     tileOpts(
       ['webmcp'],
       () => statsApi.getWebmcp(siteId, period, filters),
-      belowFoldVisible && !shared
+      belowFoldVisible && canSeeAgentTools
     )
   );
   const outboundQ = useQuery(
@@ -1777,17 +1785,20 @@ export function SiteDashboard({
             <div className="flex items-center gap-0.5">
               {!shared && (
                 <>
-                  <button
-                    onClick={() => setInstallOpen(true)}
-                    className={SEG_BTN}
-                    title="Installation"
-                  >
-                    <Sticker name="code" className={SEG_ICON} />
-                  </button>
+                  {canManage && (
+                    <button
+                      onClick={() => setInstallOpen(true)}
+                      className={SEG_BTN}
+                      title="Installation"
+                    >
+                      <Sticker name="code" className={SEG_ICON} />
+                    </button>
+                  )}
                   <SegmentsMenu
                     siteId={siteId}
                     filters={filters}
                     hasFilters={hasFilters}
+                    canManage={canManage}
                     onApply={applySegment}
                   />
                 </>
@@ -2095,23 +2106,27 @@ export function SiteDashboard({
                 via document.modelContext, auto-tracked by the tracker's
                 registerTool wrapper as reserved custom events. Rows that had
                 failures show the error count next to the tool name. */}
-                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                    <PanelCard
-                      title="Agent Tools (WebMCP)"
-                      labelHeader="Tool"
-                      valueHeader="Calls"
-                      items={(
-                        (webmcpQ.data as any)?.data as
-                          | { name: string; calls: number; errors: number; avgMs: number }[]
-                          | undefined
-                      )?.map(t => ({
-                        name: t.errors > 0 ? `${t.name} · ${t.errors} failed` : t.name,
-                        visitors: t.calls,
-                      }))}
-                      isLoading={webmcpQ.isLoading}
-                      isError={webmcpQ.isError}
-                      emptyText="No agent tool calls yet"
-                    />
+                  <div
+                    className={cn('grid grid-cols-1 gap-6', canSeeAgentTools && 'lg:grid-cols-2')}
+                  >
+                    {canSeeAgentTools && (
+                      <PanelCard
+                        title="Agent Tools (WebMCP)"
+                        labelHeader="Tool"
+                        valueHeader="Calls"
+                        items={(
+                          (webmcpQ.data as any)?.data as
+                            | { name: string; calls: number; errors: number; avgMs: number }[]
+                            | undefined
+                        )?.map(t => ({
+                          name: t.errors > 0 ? `${t.name} · ${t.errors} failed` : t.name,
+                          visitors: t.calls,
+                        }))}
+                        isLoading={webmcpQ.isLoading}
+                        isError={webmcpQ.isError}
+                        emptyText="No agent tool calls yet"
+                      />
+                    )}
 
                     {/* Bot traffic: counted at ingest under its own event type, so
                 it never touches the human metrics above. Value shown is
