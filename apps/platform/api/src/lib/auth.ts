@@ -1,5 +1,5 @@
 import { betterAuth } from 'better-auth';
-import { organization } from 'better-auth/plugins';
+import { genericOAuth, organization } from 'better-auth/plugins';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { APIError, createAuthMiddleware } from 'better-auth/api';
 import { drizzle, DrizzleD1Database } from 'drizzle-orm/d1';
@@ -95,6 +95,33 @@ async function adoptLegacyData(
 function createAuth(env: Bindings, origin: string) {
   const db = drizzle(env.DB);
 
+  // GINFORM staff SSO (Authentik OIDC). Clients keep email/password; this
+  // provider only appears on the sign-in screen when the deployment is
+  // configured for it. The Authentik application is restricted to the
+  // ginform-staff group, and the custom email scope mapping marks the staff
+  // email verified so the local user is trusted without email delivery.
+  const sso =
+    env.AUTHENTIK_CLIENT_ID && env.AUTHENTIK_CLIENT_SECRET && env.AUTHENTIK_ISSUER
+      ? genericOAuth({
+          config: [
+            {
+              providerId: 'authentik',
+              discoveryUrl: `${env.AUTHENTIK_ISSUER.replace(/\/$/, '')}/.well-known/openid-configuration`,
+              clientId: env.AUTHENTIK_CLIENT_ID,
+              clientSecret: env.AUTHENTIK_CLIENT_SECRET,
+              scopes: ['openid', 'email', 'profile'],
+              pkce: true,
+              mapProfileToUser: profile => ({
+                name:
+                  (profile.name as string | undefined) ||
+                  (profile.preferred_username as string | undefined) ||
+                  (profile.email as string | undefined),
+              }),
+            },
+          ],
+        })
+      : null;
+
   return betterAuth({
     secret: env.BETTER_AUTH_SECRET,
     // Domain-agnostic by design: the SPA and API are served by this same
@@ -135,6 +162,7 @@ function createAuth(env: Bindings, origin: string) {
       },
     }),
     plugins: [
+      ...(sso ? [sso] : []),
       organization({
         // Declarative policy: plugin endpoints AND our site routes evaluate
         // the same statements/roles (lib/permissions.ts).

@@ -1,7 +1,7 @@
 import { useState, type ReactElement } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, Clock, Copy, Link2, LogOut, Mail, UserMinus, Users } from 'lucide-react';
+import { Check, Clock, Copy, Link2, LogOut, Mail, UserMinus, UserPlus, Users } from 'lucide-react';
 import { emailError } from '@traks/shared';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -268,6 +268,9 @@ function OwnerView({
       {/* Invite panel */}
       <InvitePanel workspaceId={workspaceId} />
 
+      {/* Staff (SSO) owners: added by email once they have signed in once. */}
+      <StaffPanel workspaceId={workspaceId} />
+
       <Dialog open={!!confirmMember} onOpenChange={open => !open && setConfirmMember(null)}>
         <DialogContent onClose={() => setConfirmMember(null)} className="max-w-md">
           {confirmMember && (
@@ -321,6 +324,66 @@ function OwnerView({
           )}
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+/**
+ * GINFORM staff sign in with Authentik, which means an email invite cannot
+ * create their account. Once they have signed in once, an owner can add them
+ * here; the server accepts only accounts linked to the authentik provider.
+ */
+function StaffPanel({ workspaceId }: { workspaceId: string }): ReactElement {
+  const queryClient = useQueryClient();
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
+  const [added, setAdded] = useState('');
+
+  const add = useMutation({
+    mutationFn: () => api.addStaffOwner(workspaceId, email.trim()),
+    onSuccess: (res: any) => {
+      setError('');
+      setAdded(res?.data?.email ?? email.trim());
+      setEmail('');
+      queryClient.invalidateQueries({ queryKey: ['members', workspaceId] });
+    },
+    onError: err => {
+      setAdded('');
+      setError(err instanceof ApiError ? err.message : 'Could not add that GINFORM staff account');
+    },
+  });
+
+  return (
+    <div className={`${CARD} p-5`}>
+      <div className="flex items-center gap-2">
+        <UserPlus className="h-4 w-4 text-[#6E6C7C]" strokeWidth={1.8} />
+        <p className="text-[14px] font-semibold text-[#021D42]">Add GINFORM staff</p>
+      </div>
+      <p className="mt-1.5 text-[12px] leading-relaxed text-[#9B9590]">
+        Staff sign in with GINFORM, so an email invite cannot create their account. Add a colleague
+        who has already signed in once as an owner of this workspace.
+      </p>
+      <form
+        className="mt-3 flex items-center gap-2"
+        onSubmit={e => {
+          e.preventDefault();
+          if (email.trim()) add.mutate();
+        }}
+      >
+        <Input
+          type="email"
+          required
+          placeholder="name@ginform.com"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+          className="h-9 text-[13px]"
+        />
+        <Button type="submit" isLoading={add.isPending} className="h-9 shrink-0 px-4 text-[12.5px]">
+          Add owner
+        </Button>
+      </form>
+      {error && <p className="mt-2 text-[12px] text-[#e07a5f]">{error}</p>}
+      {added && <p className="mt-2 text-[12px] text-[#3F9D4F]">{added} is now an owner.</p>}
     </div>
   );
 }

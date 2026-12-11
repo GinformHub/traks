@@ -39,6 +39,8 @@ R2_BUCKET_NAME = "traks-staging-events"
 R2_ACCOUNT_ID = "54e7d97ddca181d99880b804de80cb55"
 COLLECT_URL = "https://analytics-staging-collect.ginform.app"
 TRAKS_INSTANCE = "traks-staging"
+AUTHENTIK_ISSUER = "https://id.ginform.app/application/o/ginform-analytics/"
+AUTHENTIK_CLIENT_ID = "ginform-analytics"
 
 [assets]
 directory = "../web/dist"

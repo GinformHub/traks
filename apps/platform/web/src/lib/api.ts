@@ -129,6 +129,16 @@ export const api = {
     return res.json();
   },
 
+  /** Add an existing Authentik (staff) account as an owner of this workspace. */
+  async addStaffOwner(workspaceId: string, email: string): Promise<any> {
+    const res = await client.api.workspaces[':id'].staff.$post({
+      param: { id: workspaceId },
+      json: { email },
+    });
+    await assertOk(res);
+    return res.json();
+  },
+
   async removeMember(workspaceId: string, memberEmail: string): Promise<any> {
     unwrap(
       await authClient.organization.removeMember({

@@ -34,6 +34,12 @@ export type Bindings = {
    *  run that finds the instance still unclaimed; shown only on the wizard's
    *  done card. */
   CLAIM_TOKEN?: string;
+  /** GINFORM staff SSO (Authentik OIDC). Present only when configured; the
+   *  login page shows "Sign in with GINFORM" from /api/config. */
+  AUTHENTIK_CLIENT_ID?: string;
+  AUTHENTIK_CLIENT_SECRET?: string;
+  /** Per-application issuer, e.g. https://id.ginform.app/application/o/ginform-analytics/ */
+  AUTHENTIK_ISSUER?: string;
   /** Set by the deploy wizard on user instances: the release version installed
    *  (manifest.version). Drives the dashboard's update-available banner. */
   TRAKS_VERSION?: string;

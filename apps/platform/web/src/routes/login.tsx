@@ -4,6 +4,7 @@ import { Activity, Filter, Lock, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { authClient } from '@/lib/auth-client';
+import { useInstanceConfig } from '@/lib/config';
 
 export const Route = createFileRoute('/login')({
   component: LoginPage,
@@ -93,6 +94,9 @@ function LoginPage(): ReactElement {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const config = useInstanceConfig();
+  const ssoProvider = config?.ssoProvider ?? null;
+  const [ssoLoading, setSsoLoading] = useState(false);
 
   useEffect(() => {
     if (!isPending && session) {
@@ -109,6 +113,21 @@ function LoginPage(): ReactElement {
       })
       .catch(() => setFirstRun(false));
   }, []);
+
+  const handleSso = async (): Promise<void> => {
+    if (!ssoProvider) return;
+    setError('');
+    setSsoLoading(true);
+    const result = await authClient.signIn.oauth2({
+      providerId: ssoProvider,
+      callbackURL: '/portal/sites',
+      errorCallbackURL: '/login',
+    });
+    setSsoLoading(false);
+    if (result.error) {
+      setError(result.error.message || 'GINFORM sign-in is unavailable right now');
+    }
+  };
 
   const handleSubmit = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
@@ -139,7 +158,9 @@ function LoginPage(): ReactElement {
         <div className="relative w-full max-w-[384px]">
           <div className="mb-9 flex flex-col items-center lg:hidden">
             <img src="/logo.svg" alt="GINFORM Analytics" className="h-11 w-11" />
-            <span className="mt-3 text-[19px] font-bold tracking-tight text-[#021D42]">GINFORM Analytics</span>
+            <span className="mt-3 text-[19px] font-bold tracking-tight text-[#021D42]">
+              GINFORM Analytics
+            </span>
           </div>
 
           <div className="rounded-[20px] bg-white p-8 shadow-float">
@@ -193,8 +214,8 @@ function LoginPage(): ReactElement {
                         className="h-11 px-4 font-mono text-[14px]"
                       />
                       <p className="mt-1.5 text-[12px] text-[#B3B1BE]">
-                        Provided by the GINFORM platform team when this instance was
-                        provisioned. Ask them to re-issue it if it is lost.
+                        Provided by the GINFORM platform team when this instance was provisioned.
+                        Ask them to re-issue it if it is lost.
                       </p>
                     </div>
                   )}
@@ -227,6 +248,31 @@ function LoginPage(): ReactElement {
                     {firstRun ? 'Create account' : 'Sign in'}
                   </Button>
                 </form>
+
+                {!firstRun && ssoProvider && (
+                  <>
+                    <div className="my-5 flex items-center gap-3">
+                      <span className="h-px flex-1 bg-[#ECE9E4]" />
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#B3B1BE]">
+                        or
+                      </span>
+                      <span className="h-px flex-1 bg-[#ECE9E4]" />
+                    </div>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => void handleSso()}
+                      isLoading={ssoLoading}
+                      className="h-[46px] w-full text-[14px]"
+                    >
+                      Sign in with GINFORM
+                    </Button>
+                    <p className="mt-2 text-center text-[12px] text-[#B3B1BE]">
+                      For GINFORM staff. Clients sign in with the email and password they were
+                      invited with.
+                    </p>
+                  </>
+                )}
               </>
             )}
           </div>

@@ -118,6 +118,12 @@ app.get('/api/config', c =>
       c.env.TRAKS_INSTANCE ??
       (c.env.R2_BUCKET_NAME?.endsWith('-events') ? c.env.R2_BUCKET_NAME.slice(0, -7) : undefined),
     deployInstanceId: c.env.DEPLOY_INSTANCE_ID,
+    // "Sign in with GINFORM" is offered only when the OIDC provider is
+    // configured; clients never see a dead button.
+    ssoProvider:
+      c.env.AUTHENTIK_CLIENT_ID && c.env.AUTHENTIK_CLIENT_SECRET && c.env.AUTHENTIK_ISSUER
+        ? 'authentik'
+        : null,
   })
 );
 

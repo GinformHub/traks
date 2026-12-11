@@ -88,7 +88,9 @@ function InvitePage(): ReactElement {
       <div className="w-full max-w-[420px]">
         <div className="mb-8 flex flex-col items-center">
           <img src="/logo.svg" alt="GINFORM Analytics" className="h-11 w-11" />
-          <span className="mt-3 text-[19px] font-bold tracking-tight text-[#021D42]">GINFORM Analytics</span>
+          <span className="mt-3 text-[19px] font-bold tracking-tight text-[#021D42]">
+            GINFORM Analytics
+          </span>
         </div>
 
         <div className="rounded-[20px] border border-[#E9E9EE] bg-white p-8 shadow-float">

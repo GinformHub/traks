@@ -572,9 +572,7 @@ function ContactDialog({
                 <span className="block text-[13px] font-semibold text-[#021D42]">
                   GINFORM platform
                 </span>
-                <span className="block truncate text-[12px] text-[#9B9590]">
-                  ginform.app
-                </span>
+                <span className="block truncate text-[12px] text-[#9B9590]">ginform.app</span>
               </span>
             </span>
             <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#9B9590]" />
@@ -644,7 +642,8 @@ function DestroyDialog({
             )}
           </DialogTitle>
           <DialogDescription>
-            Everything GINFORM Analytics created in this Cloudflare account is removed. There is no undo.
+            Everything GINFORM Analytics created in this Cloudflare account is removed. There is no
+            undo.
           </DialogDescription>
         </DialogHeader>
         <DialogBody className="flex flex-col gap-3">

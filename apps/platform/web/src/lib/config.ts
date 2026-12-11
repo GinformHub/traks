@@ -12,6 +12,8 @@ interface InstanceConfig {
   version?: string;
   /** Instance name (`<name>` in `<name>-api`); absent on dev/hosted. */
   instanceName?: string;
+  /** Set when GINFORM staff SSO is configured; the login page offers it. */
+  ssoProvider?: string | null;
 }
 
 /**

@@ -5,6 +5,7 @@ import { validate } from '../lib/validate';
 import { requireAuth } from '../middleware/auth';
 import { apiTokens } from '../db/schema';
 import { getMembership } from '../lib/workspaces';
+import { roleAllows } from '../lib/permissions';
 import { generateTokenSecret, hashToken } from '../lib/tokens';
 import type { Bindings, Variables } from '../types';
 
@@ -61,9 +62,14 @@ export const tokensRoute = app
     const body = c.req.valid('json');
     const db = c.get('db')!;
 
-    // The token can only be bound to a workspace the minter belongs to.
+    // The token can only be bound to a workspace the minter belongs to, and
+    // minting is an owner action: a view-only client must not be able to
+    // create a credential that could later be handed around.
     const membership = await getMembership(db, body.workspaceId, userId);
     if (!membership) return c.json({ error: 'Workspace not found' }, 404);
+    if (!roleAllows(membership.role, { site: ['update'] })) {
+      return c.json({ error: 'Only workspace owners can create API tokens' }, 403);
+    }
 
     const existing = await db
       .select({ id: apiTokens.id })

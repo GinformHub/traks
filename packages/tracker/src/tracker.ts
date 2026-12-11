@@ -206,8 +206,8 @@
   // so early CTA clicks and hydration-effect events are never lost.
   const pending: IArguments[] =
     typeof w.ginformAnalytics === 'function' && Array.isArray(w.ginformAnalytics.q)
-    ? w.ginformAnalytics.q
-    : [];
+      ? w.ginformAnalytics.q
+      : [];
   // Queued calls (and the 404 event below) go out before the first pageview,
   // so record a tagged landing now. Skipped while prerendering: page() does
   // it on activation, and a prerender may never be shown.
